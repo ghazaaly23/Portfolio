@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mustafa Nehad Elghazaly — GIS Architect & Spatial Data Strategist</title>
+<meta name="description" content="GIS Architect and Spatial Data Strategist building scalable geospatial systems for national programs and enterprise clients. Creator of the Align Features to Path QGIS plugin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f0d;
+  --bg-2:#0d1411;
+  --bg-3:#111a16;
+  --bg-4:#16211c;
+  --ink:#e9f0ea;
+  --ink-2:#b9c8bd;
+  --ink-dim:#7d9285;
+  --line:rgba(147,192,32,.14);
+  --line-soft:rgba(185,200,189,.09);
+  --green:#9bc53d;
+  --green-2:#5fa12f;
+  --green-deep:#3c7222;
+  --teal:#35d4c0;
+  --amber:#ef8b3c;
+  --red:#e2604a;
+  --maxw:1240px;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  font-weight:450;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  /* faint global graticule */
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+  background-image:
+    linear-gradient(var(--line-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(circle at 50% 0,black,transparent 78%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* ---------- eyebrow / labels ---------- */
+.eyebrow{
+  font-family:"JetBrains Mono",monospace;
+  font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--green);display:inline-flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
+.eyebrow.center::before{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:15px;
+  padding:13px 22px;border-radius:10px;border:1px solid transparent;
+  cursor:pointer;transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  white-space:nowrap;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{background:var(--green);color:#0a0f0d;box-shadow:0 0 0 0 rgba(155,197,61,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(155,197,61,.55)}
+.btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green);transform:translateY(-2px);background:rgba(155,197,61,.06)}
+.btn-amber{background:transparent;border-color:rgba(239,139,60,.5);color:var(--amber)}
+.btn-amber:hover{background:rgba(239,139,60,.1);transform:translateY(-2px)}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .3s ease,border-color .3s ease,backdrop-filter .3s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(10,15,13,.82);backdrop-filter:blur(14px) saturate(140%);border-bottom-color:var(--line)}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:600;font-size:16px;letter-spacing:-.01em}
+.brand .mark{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,var(--green-deep),var(--green));color:#0a0f0d;
+  font-family:"JetBrains Mono";font-weight:600;font-size:13px;
+  box-shadow:0 4px 14px -4px rgba(155,197,61,.5);
+}
+.brand small{color:var(--ink-dim);font-family:"JetBrains Mono";font-weight:400;font-size:11px;letter-spacing:.05em;display:block;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:14px;color:var(--ink-2);transition:color .2s;position:relative;font-weight:450}
+.nav-links a:hover{color:var(--green)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--green);transition:width .25s ease}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.nav-cta .btn{padding:10px 16px;font-size:13.5px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+.burger span{width:18px;height:1.6px;background:var(--ink);transition:.25s}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.contours{position:absolute;top:50%;left:50%;width:130%;height:130%;transform:translate(-50%,-50%);fill:none;stroke:var(--green);animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-52%,-50%) scale(1)}to{transform:translate(-48%,-52%) scale(1.06)}}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 78% 18%,rgba(53,212,192,.10),transparent 55%),
+    radial-gradient(90% 70% at 12% 88%,rgba(155,197,61,.10),transparent 60%),
+    linear-gradient(180deg,rgba(10,15,13,.2),rgba(10,15,13,.65) 70%,var(--bg));
+}
+.hero-vertices{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vx{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(155,197,61,.12);opacity:.55;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.7;transform:scale(1.15)}}
+
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;width:100%}
+.hero-name{font-size:clamp(40px,7.2vw,86px);line-height:.98;letter-spacing:-.035em;margin:20px 0 0}
+.hero-name .ln2{color:var(--ink-2)}
+.hero-title{font-family:"Space Grotesk";font-weight:500;font-size:clamp(16px,2.1vw,21px);color:var(--green);margin-top:22px;letter-spacing:-.01em}
+.hero-title .sep{color:var(--ink-dim);margin:0 8px;font-weight:400}
+.hero-tag{font-size:clamp(16px,2vw,18.5px);color:var(--ink-2);max-width:34ch;margin-top:20px;line-height:1.55}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-family:"JetBrains Mono";font-size:12.5px;color:var(--ink-dim);letter-spacing:.03em}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta b{color:var(--ink-2);font-weight:500}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+
+/* hero side readout card */
+.readout{
+  position:relative;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(160deg,rgba(22,33,28,.7),rgba(13,20,17,.5));
+  padding:22px;backdrop-filter:blur(6px);
+  box-shadow:0 30px 80px -40px rgba(0,0,0,.8);
+}
+.readout-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-soft);padding-bottom:12px;margin-bottom:16px}
+.readout-top .mono{font-size:11px;color:var(--ink-dim);letter-spacing:.12em}
+.readout-top .live{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11px;color:var(--green)}
+.readout-rows{display:flex;flex-direction:column;gap:13px}
+.rrow{display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono";font-size:12.5px}
+.rrow .k{color:var(--ink-dim);letter-spacing:.04em}
+.rrow .v{color:var(--ink);font-weight:500}
+.rrow .v.g{color:var(--green)}
+.rrow .v.t{color:var(--teal)}
+.readout-bar{margin-top:18px;height:6px;border-radius:4px;background:rgba(255,255,255,.05);overflow:hidden}
+.readout-bar i{display:block;height:100%;width:96%;background:linear-gradient(90deg,var(--green-2),var(--green));border-radius:4px}
+.readout-cap{font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-dim);margin-top:8px;letter-spacing:.06em}
+
+/* scroll hint */
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.25em;color:var(--ink-dim);display:flex;flex-direction:column;align-items:center;gap:8px;text-transform:uppercase}
+.scrollhint .line{width:1px;height:34px;background:linear-gradient(var(--green),transparent);animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%{opacity:.2;transform:scaleY(.4);transform-origin:top}50%{opacity:1}100%{opacity:.2;transform:scaleY(1);transform-origin:top}}
+
+/* ---------- SECTION shell ---------- */
+.section{padding:clamp(80px,11vw,130px) 0;position:relative;scroll-margin-top:78px}
+.sec-head{max-width:680px;margin-bottom:54px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-title{font-size:clamp(28px,4.4vw,46px);margin-top:16px;letter-spacing:-.03em}
+.sec-sub{color:var(--ink-2);font-size:clamp(15px,1.7vw,17px);margin-top:18px;line-height:1.6}
+
+/* ---------- SIGNATURE PROJECT ---------- */
+.signature{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:
+  radial-gradient(80% 120% at 90% 0,rgba(239,139,60,.06),transparent 50%),
+  radial-gradient(70% 90% at 0% 100%,rgba(53,212,192,.05),transparent 55%),
+  var(--bg-2);}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.sig-visual{position:relative}
+.sig-card{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,var(--bg-4),var(--bg-2));
+  box-shadow:0 40px 100px -50px rgba(0,0,0,.9);
+}
+.sig-card-top{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line-soft);background:rgba(0,0,0,.25)}
+.sig-card-top .dots{display:flex;gap:6px}
+.sig-card-top .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+.sig-card-top .dots i:nth-child(1){background:rgba(226,96,74,.55)}
+.sig-card-top .dots i:nth-child(2){background:rgba(239,139,60,.55)}
+.sig-card-top .dots i:nth-child(3){background:rgba(155,197,61,.55)}
+.sig-card-top .mono{font-size:11px;color:var(--ink-dim);letter-spacing:.06em}
+.sig-stage{position:relative;aspect-ratio:1/0.82;width:100%}
+.sig-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage-label{position:absolute;left:14px;bottom:12px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.04em;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:rgba(10,15,13,.7);backdrop-filter:blur(4px);transition:opacity .5s,color .5s,border-color .5s}
+.stage-label .swatch{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.toggle-row{position:absolute;right:14px;bottom:12px;display:flex;gap:6px;font-family:"JetBrains Mono";font-size:10.5px}
+.toggle-row button{background:rgba(10,15,13,.7);border:1px solid var(--line);color:var(--ink-dim);padding:6px 11px;border-radius:7px;cursor:pointer;transition:.2s;letter-spacing:.05em}
+.toggle-row button.on{color:#0a0f0d;background:var(--green);border-color:var(--green)}
+
+.sig-info .eyebrow{color:var(--amber)}
+.sig-info .eyebrow::before{background:linear-gradient(90deg,var(--amber),transparent)}
+.sig-id{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;font-family:"JetBrains Mono";font-size:12.5px;color:var(--ink-dim)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11.5px;font-weight:500;padding:5px 11px;border-radius:20px;border:1px solid rgba(155,197,61,.35);color:var(--green);background:rgba(155,197,61,.07)}
+.badge svg{width:13px;height:13px}
+.sig-name{font-size:clamp(28px,3.6vw,40px);margin:14px 0 0;letter-spacing:-.03em}
+.sig-desc{color:var(--ink-2);font-size:16.5px;margin-top:16px;line-height:1.62;max-width:46ch}
+.sig-feats{list-style:none;margin:24px 0 0;display:grid;gap:13px}
+.sig-feats li{display:flex;gap:12px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
+.sig-feats li svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--green)}
+.sig-feats li b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-family:"JetBrains Mono";font-size:11.5px;padding:6px 11px;border-radius:7px;border:1px solid var(--line);color:var(--ink-2);background:rgba(255,255,255,.015)}
+.sig-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sig-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sig-stats div{padding:18px 16px;border-right:1px solid var(--line-soft)}
+.sig-stats div:last-child{border-right:none}
+.sig-stats .n{font-family:"Space Grotesk";font-weight:600;font-size:26px;color:var(--green);letter-spacing:-.02em}
+.sig-stats .l{font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-dim);letter-spacing:.06em;margin-top:5px;text-transform:uppercase;line-height:1.4}
+
+/* ---------- TIMELINE ---------- */
+.tl{position:relative;margin-top:10px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--green-2),var(--line),var(--line-soft))}
+.tl-item{position:relative;padding:0 0 46px 46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-node{position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--green);background:var(--bg);display:grid;place-items:center}
+.tl-node::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.tl-item.dim .tl-node{border-color:var(--ink-dim)}
+.tl-item.dim .tl-node::after{background:var(--ink-dim);box-shadow:none}
+.tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-family:"JetBrains Mono";font-size:12px;color:var(--ink-dim);letter-spacing:.02em}
+.tl-meta .date{color:var(--green)}
+.tl-item.dim .tl-meta .date{color:var(--ink-2)}
+.tl-role{font-size:clamp(18px,2.2vw,22px);margin:10px 0 3px;letter-spacing:-.02em}
+.tl-org{font-size:14.5px;color:var(--teal);font-weight:500;margin-bottom:14px}
+.tl-pts{list-style:none;display:grid;gap:9px}
+.tl-pts li{position:relative;padding-left:20px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.tl-pts li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:1.5px;background:var(--green-2)}
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card{
+  border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
+  background:linear-gradient(170deg,var(--bg-3),var(--bg-2));
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+  position:relative;overflow:hidden;
+}
+.skill-card::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 100% 0,rgba(155,197,61,.07),transparent 50%);opacity:0;transition:opacity .25s}
+.skill-card:hover{transform:translateY(-4px);border-color:rgba(155,197,61,.3)}
+.skill-card:hover::after{opacity:1}
+.skill-ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(155,197,61,.06);color:var(--green);margin-bottom:16px}
+.skill-ic svg{width:21px;height:21px}
+.skill-card h3{font-size:17px;letter-spacing:-.01em}
+.skill-card p{color:var(--ink-2);font-size:14px;margin-top:9px;line-height:1.55}
+.skill-num{position:absolute;top:18px;right:20px;font-family:"JetBrains Mono";font-size:11px;color:var(--ink-dim);opacity:.6}
+
+/* proficiencies */
+.prof{margin-top:40px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);overflow:hidden}
+.prof-row{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:18px 24px;border-bottom:1px solid var(--line-soft);align-items:center}
+.prof-row:last-child{border-bottom:none}
+.prof-row .cat{font-family:"JetBrains Mono";font-size:12px;color:var(--green);letter-spacing:.04em}
+.prof-tags{display:flex;flex-wrap:wrap;gap:8px}
+.prof-tags span{font-size:13px;color:var(--ink-2);padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.02);border:1px solid var(--line-soft)}
+
+/* ---------- EDUCATION ---------- */
+.edu-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:30px}
+.panel h3{font-size:19px;display:flex;align-items:center;gap:11px}
+.panel h3 svg{width:20px;height:20px;color:var(--green)}
+.edu-deg{font-family:"Space Grotesk";font-size:18px;font-weight:600;margin-top:22px}
+.edu-school{color:var(--teal);font-size:14.5px;margin-top:4px}
+.edu-date{font-family:"JetBrains Mono";font-size:12px;color:var(--ink-dim);margin-top:6px}
+.edu-proj{color:var(--ink-2);font-size:14px;margin-top:16px;line-height:1.6;border-left:2px solid var(--green-deep);padding-left:14px}
+.cert-list{list-style:none;margin-top:22px;display:grid;gap:12px}
+.cert-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
+.cert-list li svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
+
+/* ---------- CONTACT ---------- */
+.contact{border-top:1px solid var(--line);background:
+  radial-gradient(70% 120% at 50% 0,rgba(155,197,61,.08),transparent 55%),var(--bg-2);}
+.contact-inner{text-align:center;max-width:760px;margin:0 auto}
+.contact-title{font-size:clamp(30px,5vw,54px);letter-spacing:-.035em;margin-top:18px}
+.contact-title .g{color:var(--green)}
+.contact-sub{color:var(--ink-2);font-size:17px;margin-top:18px}
+.contact-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+.cc{border:1px solid var(--line);border-radius:12px;padding:20px 18px;text-align:left;background:var(--bg-3);transition:.25s;display:block}
+.cc:hover{border-color:rgba(155,197,61,.35);transform:translateY(-3px)}
+.cc .ic{color:var(--green);margin-bottom:12px}
+.cc .ic svg{width:19px;height:19px}
+.cc .lab{font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-dim);letter-spacing:.1em;text-transform:uppercase}
+.cc .val{font-size:14px;color:var(--ink);margin-top:5px;word-break:break-word}
+
+/* ---------- FOOTER ---------- */
+.footer{border-top:1px solid var(--line);padding:34px 0}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-family:"JetBrains Mono";font-size:12px;color:var(--ink-dim)}
+.footer-inner .brand{font-family:"JetBrains Mono";font-size:12px;color:var(--ink-2)}
+.footer a:hover{color:var(--green)}
+
+/* ---------- reveal anim ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .contours,.vx,.readout-bar i,.scrollhint .line{animation:none!important}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .readout{max-width:440px}
+  .sig-grid{grid-template-columns:1fr;gap:38px}
+  .sig-visual{order:2}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .edu-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .prof-row{grid-template-columns:1fr;gap:10px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .nav-inner{padding:14px 18px}
+  .nav-cta .dl{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .sig-stats{grid-template-columns:1fr}
+  .sig-stats div{border-right:none;border-bottom:1px solid var(--line-soft)}
+  .sig-stats div:last-child{border-bottom:none}
+  .hero-cta .btn,.sig-cta .btn,.contact-cta .btn{flex:1 1 auto;justify-content:center}
+  .brand small{display:none}
+}
+
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:60;background:rgba(10,15,13,.97);backdrop-filter:blur(10px);display:none;flex-direction:column;padding:90px 28px 40px;gap:8px}
+.mmenu.open{display:flex}
+.mmenu a{font-family:"Space Grotesk";font-size:22px;padding:14px 0;border-bottom:1px solid var(--line-soft);color:var(--ink)}
+.mmenu a:last-of-type{border-bottom:none}
+.mmenu .close{position:absolute;top:22px;right:22px;background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;color:var(--ink);font-size:20px;cursor:pointer}
+.mmenu .btn{margin-top:18px;justify-content:center}
+</style>
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark">MN</span>
+      <span>Mustafa Elghazaly<small class="mono">GIS ARCHITECT</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#project">Signature Project</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Capabilities</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost dl" href="Mustafa_Nehad_Elghazaly_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mmenu" id="mmenu">
+  <button class="close" id="mclose" aria-label="Close menu">&times;</button>
+  <a href="#project">Signature Project</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Capabilities</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-ghost" href="Mustafa_Nehad_Elghazaly_CV.pdf" download>Download CV</a>
+  <a class="btn btn-primary" href="#contact">Get in touch</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <svg class="contours" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke-opacity="0.05" stroke-width="0.7"><path d="M 598.7 0.0 L 592.8 25.0 L 575.0 49.0 L 566.6 50.0 L 550.0 52.3 L 525.0 53.5 L 500.0 55.8 L 475.0 57.9 L 450.0 60.2 L 425.0 68.1 L 408.6 75.0 L 401.6 100.0 L 415.3 125.0 L 420.5 150.0 L 422.1 175.0 L 425.0 200.0 L 425.0 200.0 L 435.1 225.0 L 447.7 250.0 L 450.0 261.2 L 458.7 275.0 L 475.0 283.8 L 500.0 293.3 L 507.2 300.0 L 525.0 317.7 L 530.1 325.0 L 538.7 350.0 L 534.7 375.0 L 525.0 384.1 L 504.1 400.0 L 500.0 402.0 L 475.0 407.8 L 454.6 400.0 L 450.0 397.7 L 437.8 375.0 L 435.4 350.0 L 431.3 325.0 L 425.0 315.6 L 400.0 306.9 L 375.0 305.8 L 350.0 304.4 L 325.0 301.1 L 317.2 300.0 L 300.0 295.8 L 275.0 294.2 L 250.0 298.3 L 243.0 300.0 L 225.0 302.5 L 200.0 304.9 L 175.0 301.9 L 172.7 300.0 L 159.0 275.0 L 162.2 250.0 L 175.0 236.8 L 200.0 234.4 L 225.0 233.7 L 250.0 231.9 L 275.0 229.7 L 294.4 225.0 L 300.0 223.5 L 320.0 200.0 L 325.0 176.2 L 325.2 175.0 L 325.0 174.0 L 316.1 150.0 L 300.0 139.8 L 275.0 136.3 L 261.6 125.0 L 250.0 108.6 L 246.6 100.0 L 249.2 75.0 L 250.0 73.8 L 275.0 55.7 L 300.0 53.7 L 316.0 50.0 L 325.0 46.4 L 338.7 25.0"/><path d="M 975.0 1.2 L 971.7 25.0 L 950.0 43.6 L 925.0 41.2 L 906.7 25.0"/><path d="M 1400.0 21.5 L 1390.4 25.0 L 1375.0 29.2 L 1355.8 50.0 L 1350.3 75.0 L 1350.0 78.5 L 1347.0 100.0 L 1325.0 117.8 L 1300.0 120.0 L 1281.0 125.0 L 1275.0 126.9 L 1251.6 150.0 L 1250.0 157.3 L 1244.5 175.0 L 1233.4 200.0 L 1225.0 204.2 L 1200.0 200.3 L 1199.3 200.0 L 1188.7 175.0 L 1189.1 150.0 L 1189.8 125.0 L 1190.2 100.0 L 1191.3 75.0 L 1195.6 50.0 L 1199.4 25.0"/><path d="M 735.0 75.0 L 750.0 62.2 L 775.0 69.0 L 782.1 75.0 L 787.1 100.0 L 781.8 125.0 L 775.9 150.0 L 775.0 157.2 L 769.1 175.0 L 750.0 189.4 L 742.4 175.0 L 739.4 150.0 L 734.2 125.0 L 730.0 100.0 L 735.0 75.0"/><path d="M 992.8 75.0 L 1000.0 67.1 L 1025.0 60.6 L 1050.0 62.3 L 1073.6 75.0 L 1075.0 80.6 L 1078.7 100.0 L 1075.0 109.4 L 1064.6 125.0 L 1050.0 135.0 L 1025.0 136.9 L 1000.0 125.9 L 999.3 125.0 L 990.8 100.0 L 992.8 75.0"/><path d="M 74.2 100.0 L 75.0 99.2 L 100.0 94.0 L 104.2 100.0 L 117.9 125.0 L 125.0 138.7 L 127.9 150.0 L 131.1 175.0 L 125.0 198.7 L 124.2 200.0 L 100.0 207.9 L 75.0 207.4 L 50.0 204.2 L 32.5 200.0 L 25.0 191.7 L 2.9 175.0 L 25.0 152.2 L 26.1 150.0 L 49.4 125.0 L 50.0 124.3 L 74.2 100.0"/><path d="M 517.7 150.0 L 525.0 139.5 L 550.0 128.1 L 575.0 129.6 L 591.1 150.0 L 598.8 175.0 L 598.3 200.0 L 593.0 225.0 L 575.0 241.1 L 550.0 241.1 L 525.0 231.0 L 520.5 225.0 L 513.3 200.0 L 512.4 175.0 L 517.7 150.0"/><path d="M 919.5 250.0 L 925.0 239.7 L 950.0 226.4 L 953.8 250.0 L 955.0 275.0 L 953.4 300.0 L 975.0 317.0 L 1000.0 315.4 L 1025.0 315.1 L 1050.0 314.4 L 1075.0 307.4 L 1082.6 300.0 L 1089.0 275.0 L 1094.6 250.0 L 1100.0 243.7 L 1125.0 232.2 L 1150.0 239.5 L 1155.9 250.0 L 1158.5 275.0 L 1158.0 300.0 L 1155.9 325.0 L 1150.0 342.6 L 1125.0 348.9 L 1123.9 350.0 L 1120.5 375.0 L 1100.0 395.4 L 1075.0 399.0 L 1050.0 399.8 L 1039.8 400.0 L 1025.0 400.3 L 1000.0 406.3 L 987.2 425.0 L 984.8 450.0 L 975.0 471.0 L 971.2 475.0 L 950.0 482.4 L 925.0 484.0 L 900.0 490.9 L 886.6 500.0 L 875.0 520.0 L 871.9 525.0 L 868.8 550.0 L 865.1 575.0 L 854.7 600.0 L 850.0 609.5 L 846.2 600.0 L 830.0 575.0 L 825.0 564.8 L 822.3 550.0 L 819.8 525.0 L 803.2 500.0 L 800.0 497.8 L 775.0 487.7 L 750.0 485.5 L 725.0 480.1 L 713.9 475.0 L 700.0 458.6 L 692.9 450.0 L 696.7 425.0 L 675.0 409.9 L 650.0 410.5 L 625.0 400.5 L 624.2 400.0 L 600.0 376.4 L 598.4 375.0 L 593.5 350.0 L 600.0 329.3 L 601.2 325.0 L 613.7 300.0 L 625.0 277.8 L 627.6 275.0 L 650.0 265.9 L 667.5 275.0 L 675.0 283.7 L 677.9 300.0 L 683.9 325.0 L 687.6 350.0 L 687.7 375.0 L 684.8 400.0 L 700.0 421.7 L 725.0 416.6 L 750.0 416.1 L 775.0 415.8 L 800.0 415.0 L 825.0 413.7 L 850.0 413.1 L 875.0 408.6 L 895.7 400.0 L 900.0 397.5 L 925.0 381.7 L 950.0 375.6 L 951.0 375.0 L 958.0 350.0 L 960.7 325.0 L 950.0 307.6 L 934.4 300.0 L 925.0 295.9 L 911.3 275.0 L 919.5 250.0"/><path d="M 1291.1 250.0 L 1300.0 244.3 L 1325.0 242.3 L 1337.7 250.0 L 1347.2 275.0 L 1331.9 300.0 L 1325.0 304.4 L 1300.0 301.9 L 1297.1 300.0 L 1284.0 275.0 L 1291.1 250.0"/><path d="M 0.0 314.9 L 21.5 325.0 L 25.0 327.6 L 36.6 350.0 L 37.6 375.0 L 36.5 400.0 L 34.8 425.0 L 33.9 450.0 L 37.2 475.0 L 50.0 493.4 L 64.2 500.0 L 75.0 503.1 L 100.0 504.9 L 125.0 509.5 L 150.0 518.2 L 170.0 525.0 L 175.0 532.1 L 200.0 535.0 L 211.0 525.0 L 225.0 521.4 L 250.0 512.1 L 275.0 505.3 L 300.0 515.9 L 304.4 525.0 L 306.0 550.0 L 300.0 568.4 L 288.3 575.0 L 275.0 579.4 L 250.0 591.0 L 245.1 600.0 L 241.0 625.0 L 236.2 650.0 L 225.0 662.5 L 200.0 673.2 L 175.0 673.2 L 153.0 650.0 L 151.2 625.0 L 150.0 612.5 L 148.6 600.0 L 125.9 575.0 L 125.0 574.7 L 100.0 571.0 L 75.0 569.8 L 50.0 565.7 L 25.0 560.3 L 0.0 557.4"/><path d="M 1396.9 450.0 L 1400.0 441.3 L 1425.0 435.3 L 1447.0 450.0 L 1450.0 455.1 L 1459.8 475.0 L 1475.0 488.3 L 1499.3 500.0 L 1500.0 500.4 L 1525.0 511.2 L 1537.9 525.0 L 1542.3 550.0 L 1525.0 566.2 L 1500.0 570.3 L 1490.2 575.0 L 1475.0 581.2 L 1453.0 600.0 L 1450.0 605.2 L 1437.6 625.0 L 1425.0 641.5 L 1400.0 634.4 L 1397.5 625.0 L 1391.0 600.0 L 1375.0 578.2 L 1372.2 575.0 L 1350.0 553.7 L 1340.0 550.0 L 1347.7 525.0 L 1350.0 524.1 L 1375.0 500.1 L 1375.1 500.0 L 1392.1 475.0 L 1396.9 450.0"/><path d="M 523.9 600.0 L 525.0 599.8 L 550.0 595.2 L 575.0 595.1 L 591.3 600.0 L 600.0 604.2 L 625.0 620.6 L 634.9 625.0 L 631.5 650.0 L 650.0 668.5 L 662.7 675.0 L 675.0 678.1 L 700.0 690.9 L 725.0 694.4 L 750.0 695.3 L 775.0 697.5 L 782.7 700.0 L 796.7 725.0 L 780.7 750.0 L 775.0 751.1 L 750.0 752.1 L 725.0 751.1 L 713.4 750.0 L 700.0 747.7 L 675.0 743.1 L 650.0 738.2 L 644.0 725.0 L 644.0 700.0 L 647.0 675.0 L 625.0 653.1 L 600.0 656.4 L 575.0 656.9 L 550.0 657.4 L 525.0 660.3 L 500.0 672.0 L 495.8 675.0 L 480.5 700.0 L 478.5 725.0 L 486.4 750.0 L 500.0 762.0 L 525.0 773.6 L 534.1 775.0 L 550.0 777.4 L 575.0 778.6 L 600.0 787.9 L 608.9 800.0 L 606.3 825.0 L 600.0 831.8 L 575.0 843.2 L 550.0 843.8 L 525.0 842.2 L 500.0 839.6 L 475.0 837.4 L 450.0 837.2 L 425.0 836.7 L 400.0 825.6 L 387.0 850.0 L 391.8 875.0 L 392.3 900.0"/><path d="M 431.7 625.0 L 450.0 616.3 L 475.0 612.2 L 500.0 607.8 L 523.9 600.0"/><path d="M 346.5 675.0 L 350.0 671.7 L 375.0 662.8 L 400.0 660.6 L 422.8 650.0"/><path d="M 29.4 700.0 L 50.0 693.7 L 75.0 688.4 L 100.0 687.1 L 125.0 691.1 L 135.1 700.0 L 138.5 725.0 L 137.0 750.0 L 125.0 764.7 L 100.0 766.7 L 75.0 764.4 L 50.0 755.8 L 37.0 750.0 L 25.0 740.1 L 0.0 728.9"/><path d="M 1020.8 725.0 L 1025.0 709.0 L 1050.0 709.9 L 1055.7 725.0 L 1056.5 750.0 L 1057.8 775.0 L 1058.8 800.0 L 1050.0 824.9 L 1049.8 825.0 L 1025.0 827.1 L 1017.0 825.0 L 1006.1 800.0 L 1013.9 775.0 L 1019.0 750.0 L 1020.8 725.0"/><path d="M 1298.2 725.0 L 1300.0 721.3 L 1325.0 709.9 L 1335.4 725.0 L 1325.0 736.7 L 1300.0 728.4 L 1298.2 725.0"/><path d="M 150.5 775.0 L 175.0 770.9 L 200.0 772.8 L 203.1 775.0 L 219.2 800.0 L 214.8 825.0 L 200.0 835.9 L 175.0 837.4 L 150.0 829.3 L 145.9 825.0 L 142.9 800.0 L 150.0 775.3 L 150.5 775.0"/><path d="M 807.6 775.0 L 825.0 760.0 L 850.0 758.7 L 875.0 772.3 L 877.8 775.0 L 896.7 800.0 L 900.0 822.7 L 900.4 825.0 L 918.9 850.0 L 925.0 853.1 L 950.0 856.5 L 967.7 875.0 L 971.7 900.0"/><path d="M 1194.5 800.0 L 1200.0 794.0 L 1225.0 784.9 L 1250.0 796.9 L 1252.0 800.0 L 1250.7 825.0 L 1250.0 826.2 L 1225.0 839.8 L 1200.0 828.7 L 1196.7 825.0 L 1194.5 800.0"/><path d="M 44.6 875.0 L 50.0 872.1 L 75.0 861.5 L 100.0 859.2 L 118.4 875.0 L 122.9 900.0"/></g><g stroke-opacity="0.07" stroke-width="0.7"><path d="M 10.5 0.0 L 10.1 25.0 L 7.7 50.0 L 25.0 70.6 L 50.0 67.0 L 75.0 66.6 L 100.0 66.8 L 125.0 74.2 L 126.3 75.0 L 134.6 100.0 L 138.7 125.0 L 142.2 150.0 L 143.8 175.0 L 142.8 200.0 L 125.0 216.1 L 100.0 217.4 L 75.0 217.4 L 50.0 217.4 L 25.0 217.2 L 0.0 217.1"/><path d="M 608.2 0.0 L 605.0 25.0 L 600.0 39.5 L 593.2 50.0 L 575.0 70.8 L 550.0 74.0 L 544.7 75.0 L 527.3 100.0 L 550.0 104.4 L 575.0 107.5 L 589.7 125.0 L 600.0 139.9 L 603.6 150.0 L 607.6 175.0 L 608.6 200.0 L 614.4 225.0 L 625.0 237.0 L 650.0 242.9 L 675.0 245.9 L 681.2 250.0 L 689.0 275.0 L 692.3 300.0 L 696.7 325.0 L 699.4 350.0 L 700.0 360.5 L 700.8 375.0 L 715.1 400.0 L 725.0 404.3 L 750.0 407.3 L 775.0 406.6 L 800.0 404.2 L 825.0 400.7 L 835.6 400.0 L 850.0 398.8 L 875.0 392.1 L 900.0 375.9 L 901.3 375.0 L 907.6 350.0 L 900.0 332.9 L 896.1 325.0 L 875.0 305.2 L 858.1 300.0 L 850.0 296.6 L 828.0 275.0 L 839.4 250.0 L 850.0 245.3 L 875.0 237.9 L 889.7 225.0 L 900.0 209.3 L 904.8 200.0 L 908.5 175.0 L 920.8 150.0 L 925.0 146.7 L 950.0 142.5 L 973.5 125.0 L 975.0 118.5 L 976.6 100.0 L 975.8 75.0 L 975.0 72.1 L 950.0 58.3 L 925.0 56.2 L 911.2 50.0 L 900.0 41.4 L 891.9 25.0 L 888.9 0.0"/><path d="M 982.9 0.0 L 983.8 25.0 L 1000.0 48.7 L 1010.9 50.0 L 1025.0 51.0 L 1050.0 52.7 L 1075.0 63.2 L 1088.6 75.0 L 1092.4 100.0 L 1086.0 125.0 L 1075.0 139.8 L 1054.0 150.0 L 1050.0 151.9 L 1025.0 154.4 L 1000.0 159.9 L 988.7 175.0 L 988.5 200.0 L 988.9 225.0 L 989.3 250.0 L 989.9 275.0 L 1000.0 288.0 L 1025.0 299.5 L 1050.0 296.9 L 1069.0 275.0 L 1072.7 250.0 L 1075.0 245.2 L 1089.9 225.0 L 1100.0 218.6 L 1125.0 213.1 L 1150.0 212.0 L 1165.3 200.0 L 1166.8 175.0 L 1168.4 150.0 L 1170.6 125.0 L 1172.1 100.0 L 1173.9 75.0 L 1175.0 71.3 L 1180.3 50.0 L 1186.0 25.0 L 1188.2 0.0"/><path d="M 1500.0 22.7 L 1488.4 25.0 L 1475.0 26.2 L 1450.0 29.5 L 1425.0 31.9 L 1400.0 33.4 L 1375.0 44.8 L 1370.2 50.0 L 1359.4 75.0 L 1356.8 100.0 L 1350.0 112.1 L 1332.2 125.0 L 1325.0 127.7 L 1300.0 129.9 L 1275.0 140.5 L 1265.4 150.0 L 1257.0 175.0 L 1254.4 200.0 L 1250.0 208.1 L 1225.0 216.6 L 1200.0 217.2 L 1175.6 225.0 L 1175.0 226.1 L 1171.1 250.0 L 1170.9 275.0 L 1174.5 300.0 L 1175.0 301.6 L 1190.4 325.0 L 1200.0 332.2 L 1225.0 337.0 L 1250.0 348.6 L 1250.8 350.0 L 1250.0 374.3 L 1250.0 375.0 L 1229.7 400.0 L 1225.0 405.0 L 1200.0 411.8 L 1186.2 425.0 L 1178.4 450.0 L 1175.0 452.9 L 1150.0 471.6 L 1134.8 475.0 L 1125.0 476.0 L 1120.9 475.0 L 1100.0 460.2 L 1094.4 450.0 L 1083.9 425.0 L 1075.0 419.7 L 1050.0 413.4 L 1025.0 413.7 L 1005.5 425.0 L 1000.0 437.3 L 997.0 450.0 L 989.8 475.0 L 975.0 485.7 L 950.0 491.1 L 925.0 493.1 L 907.5 500.0 L 900.0 505.0 L 885.0 525.0 L 882.6 550.0 L 883.7 575.0 L 886.8 600.0 L 892.1 625.0 L 881.4 650.0 L 875.0 656.6 L 853.2 675.0 L 850.0 678.7 L 837.3 675.0 L 825.0 656.5 L 824.6 650.0 L 824.1 625.0 L 820.2 600.0 L 814.0 575.0 L 809.3 550.0 L 805.7 525.0 L 800.0 517.0 L 778.7 500.0 L 775.0 498.4 L 750.0 494.8 L 725.0 490.5 L 700.0 479.7 L 690.3 475.0 L 675.0 455.8 L 659.9 450.0 L 650.0 444.3 L 625.0 430.7 L 619.0 425.0 L 600.0 414.1 L 577.1 400.0 L 575.0 398.1 L 555.5 400.0 L 550.0 400.4 L 525.0 414.0 L 500.0 422.2 L 477.0 425.0 L 475.0 425.4 L 474.2 425.0 L 450.0 417.8 L 436.0 400.0 L 425.6 375.0 L 425.0 368.6 L 423.2 350.0 L 409.8 325.0 L 400.0 319.3 L 375.0 315.6 L 350.0 314.7 L 325.0 312.6 L 300.0 310.3 L 275.0 309.7 L 250.0 311.7 L 225.0 314.5 L 200.0 316.5 L 175.0 314.2 L 158.2 300.0 L 150.0 281.7 L 148.1 275.0 L 148.4 250.0 L 150.0 236.6 L 159.5 225.0 L 175.0 222.0 L 200.0 221.2 L 225.0 217.5 L 250.0 209.3 L 273.2 200.0 L 275.0 196.8 L 294.0 175.0 L 275.0 166.5 L 259.2 150.0 L 250.0 142.6 L 238.9 125.0 L 230.6 100.0 L 232.6 75.0 L 250.0 51.0 L 251.4 50.0 L 275.0 38.8 L 300.0 35.2 L 314.6 25.0"/><path d="M 737.3 50.0 L 750.0 42.4 L 775.0 47.0 L 780.4 50.0 L 800.0 65.8 L 808.7 75.0 L 812.2 100.0 L 805.0 125.0 L 800.0 139.7 L 796.9 150.0 L 792.6 175.0 L 785.6 200.0 L 775.0 206.7 L 750.0 210.0 L 729.8 200.0 L 725.0 187.7 L 722.9 175.0 L 721.0 150.0 L 717.6 125.0 L 714.9 100.0 L 717.1 75.0 L 725.0 60.1 L 737.3 50.0"/><path d="M 450.0 144.0 L 447.9 150.0 L 443.9 175.0 L 447.5 200.0 L 450.0 205.4 L 475.0 222.0 L 490.4 200.0 L 493.1 175.0 L 490.1 150.0 L 475.0 128.7 L 450.0 144.0"/><path d="M 1275.2 250.0 L 1300.0 234.1 L 1325.0 233.5 L 1350.0 248.0 L 1351.5 250.0 L 1356.4 275.0 L 1350.0 298.4 L 1349.1 300.0 L 1325.0 315.6 L 1300.0 314.8 L 1277.5 300.0 L 1275.0 291.4 L 1272.4 275.0 L 1275.0 251.5 L 1275.2 250.0"/><path d="M 0.0 302.9 L 25.0 312.9 L 35.3 325.0 L 46.4 350.0 L 47.3 375.0 L 47.2 400.0 L 47.0 425.0 L 46.9 450.0 L 50.0 462.3 L 54.6 475.0 L 75.0 489.6 L 100.0 492.7 L 125.0 496.0 L 142.0 500.0 L 150.0 502.4 L 175.0 509.4 L 200.0 509.8 L 225.0 502.6 L 231.6 500.0 L 250.0 493.2 L 275.0 486.5 L 300.0 492.9 L 305.4 500.0 L 316.2 525.0 L 317.6 550.0 L 314.5 575.0 L 300.0 596.4 L 278.2 600.0 L 275.0 600.7 L 258.8 625.0 L 255.4 650.0 L 250.0 659.9 L 238.3 675.0 L 225.0 681.9 L 200.0 686.6 L 175.0 687.8 L 155.1 700.0 L 152.2 725.0 L 164.0 750.0 L 175.0 755.6 L 200.0 758.1 L 224.3 775.0 L 225.0 776.3 L 230.9 800.0 L 228.0 825.0 L 225.0 829.1 L 200.0 846.4 L 175.0 848.3 L 156.9 850.0 L 150.0 851.1 L 133.8 875.0 L 132.8 900.0"/><path d="M 1389.2 425.0 L 1400.0 412.8 L 1425.0 411.4 L 1450.0 420.5 L 1460.8 425.0 L 1475.0 436.4 L 1500.0 447.8 L 1505.1 450.0 L 1525.0 470.6 L 1526.5 475.0 L 1548.5 500.0 L 1550.0 501.6 L 1575.0 524.6 L 1576.1 525.0 L 1595.2 550.0 L 1600.0 554.1"/><path d="M 1298.8 525.0 L 1300.0 523.8 L 1325.0 517.6 L 1350.0 506.1 L 1356.4 500.0"/><path d="M 441.6 600.0 L 450.0 597.8 L 475.0 595.4 L 500.0 592.3 L 525.0 586.6 L 550.0 581.5 L 575.0 581.2 L 600.0 589.0 L 625.0 599.3 L 627.6 600.0 L 650.0 610.1 L 675.0 619.4 L 678.4 625.0 L 682.5 650.0 L 700.0 670.8 L 706.2 675.0 L 725.0 682.5 L 750.0 685.6 L 775.0 685.9 L 800.0 687.4 L 818.5 700.0 L 820.5 725.0 L 825.0 731.6 L 850.0 739.8 L 861.6 750.0 L 875.0 757.3 L 893.0 775.0 L 900.0 784.3 L 913.8 800.0 L 920.0 825.0 L 925.0 830.8 L 950.0 836.1 L 975.0 828.1 L 976.3 825.0 L 979.9 800.0 L 993.3 775.0 L 1000.0 757.4 L 1002.7 750.0 L 1007.1 725.0 L 1011.5 700.0 L 1025.0 685.2 L 1050.0 684.6 L 1072.3 700.0 L 1075.0 713.6 L 1076.5 725.0 L 1077.2 750.0 L 1078.5 775.0 L 1079.5 800.0 L 1075.0 819.3 L 1073.3 825.0 L 1050.0 838.0 L 1025.0 840.3 L 1000.0 841.9 L 986.2 850.0 L 982.3 875.0 L 981.9 900.0"/><path d="M 1500.0 598.0 L 1495.8 600.0 L 1475.0 618.0 L 1470.6 625.0 L 1466.7 650.0 L 1450.0 661.3 L 1425.0 664.4 L 1400.0 662.7 L 1387.8 650.0 L 1383.8 625.0 L 1375.0 601.6 L 1374.4 600.0"/><path d="M 379.5 625.0 L 400.0 620.2 L 425.0 607.5 L 441.6 600.0"/><path d="M 1109.5 625.0 L 1125.0 614.4 L 1141.3 625.0 L 1129.8 650.0 L 1125.0 652.7 L 1119.3 650.0 L 1109.5 625.0"/><path d="M 341.1 650.0 L 350.0 638.5 L 375.0 627.7 L 379.5 625.0"/><path d="M 550.0 667.8 L 526.1 675.0 L 525.0 675.5 L 502.5 700.0 L 500.0 719.5 L 499.0 725.0 L 500.0 727.1 L 509.5 750.0 L 525.0 761.1 L 550.0 768.1 L 575.0 769.1 L 600.0 769.9 L 618.2 775.0 L 623.4 800.0 L 621.4 825.0 L 600.0 847.9 L 593.8 850.0 L 575.0 853.8 L 550.0 854.2 L 525.0 854.3 L 500.0 854.3 L 475.0 854.4 L 450.0 856.8 L 425.0 871.9 L 422.6 875.0 L 416.2 900.0"/><path d="M 0.0 691.9 L 25.0 688.4 L 50.0 682.6 L 75.0 678.6 L 100.0 677.5 L 122.6 675.0"/><path d="M 1292.7 700.0 L 1300.0 695.6 L 1325.0 692.3 L 1348.5 700.0 L 1350.0 702.7 L 1355.7 725.0 L 1350.0 743.1 L 1344.4 750.0 L 1325.0 757.9 L 1300.0 756.6 L 1289.0 750.0 L 1281.7 725.0 L 1292.7 700.0"/><path d="M 1489.3 700.0 L 1500.0 684.1 L 1525.0 691.4 L 1528.6 700.0 L 1529.6 725.0 L 1525.0 728.6 L 1500.0 732.1 L 1488.3 725.0 L 1489.3 700.0"/><path d="M 1199.8 775.0 L 1200.0 774.9 L 1225.0 770.3 L 1250.0 773.0 L 1255.0 775.0 L 1267.8 800.0 L 1267.4 825.0 L 1256.1 850.0 L 1250.0 853.4 L 1225.0 857.0 L 1203.9 850.0 L 1200.0 848.4 L 1179.5 825.0 L 1177.2 800.0 L 1199.8 775.0"/><path d="M 1398.1 800.0 L 1400.0 798.3 L 1409.7 800.0 L 1425.0 818.2 L 1425.6 825.0 L 1428.4 850.0 L 1432.6 875.0 L 1435.2 900.0"/><path d="M 55.7 850.0 L 75.0 842.8 L 100.0 840.0 L 124.7 825.0"/><path d="M 0.0 870.6 L 25.0 863.8 L 50.0 852.1 L 55.7 850.0"/><path d="M 1303.4 875.0 L 1325.0 872.8 L 1350.0 869.1 L 1375.0 855.8 L 1381.4 850.0"/></g><g stroke-opacity="0.1" stroke-width="0.8"><path d="M 31.6 0.0 L 35.6 25.0 L 50.0 43.0 L 66.9 50.0 L 75.0 52.2 L 100.0 54.0 L 125.0 58.2 L 150.0 72.2 L 153.5 75.0 L 158.9 100.0 L 158.6 125.0 L 158.3 150.0 L 158.2 175.0 L 163.9 200.0 L 175.0 207.2 L 200.0 207.9 L 225.0 201.4 L 228.2 200.0 L 243.0 175.0 L 231.6 150.0 L 225.0 137.1 L 218.7 125.0 L 211.4 100.0 L 213.2 75.0 L 225.0 55.7 L 228.6 50.0 L 250.0 31.0 L 267.0 25.0 L 275.0 20.3 L 300.0 8.6 L 304.4 0.0"/><path d="M 617.3 0.0 L 615.3 25.0 L 609.0 50.0 L 600.0 71.9 L 597.5 75.0 L 594.9 100.0 L 600.0 106.7 L 606.9 125.0 L 613.7 150.0 L 616.1 175.0 L 618.5 200.0 L 625.0 214.8 L 637.9 225.0 L 650.0 230.4 L 675.0 231.8 L 700.0 243.2 L 702.4 250.0 L 704.0 275.0 L 705.8 300.0 L 708.2 325.0 L 709.7 350.0 L 712.2 375.0 L 725.0 390.8 L 750.0 398.4 L 775.0 397.0 L 800.0 392.4 L 825.0 385.9 L 850.0 382.5 L 872.8 375.0 L 875.0 370.4 L 880.1 350.0 L 875.0 341.7 L 850.8 325.0 L 850.0 324.6 L 825.0 312.8 L 816.9 300.0 L 809.2 275.0 L 808.5 250.0 L 800.0 227.5 L 790.1 225.0 L 775.0 223.9 L 750.0 223.5 L 725.0 220.3 L 712.5 200.0 L 711.3 175.0 L 709.1 150.0 L 705.2 125.0 L 702.1 100.0 L 703.6 75.0 L 715.0 50.0 L 725.0 37.0 L 748.1 25.0 L 750.0 23.3 L 756.7 25.0 L 775.0 27.4 L 800.0 39.2 L 815.3 50.0 L 825.0 60.4 L 850.0 73.9 L 866.1 75.0 L 872.7 100.0 L 850.0 106.8 L 833.1 125.0 L 825.0 132.0 L 817.8 150.0 L 812.3 175.0 L 812.8 200.0 L 825.0 218.8 L 850.0 220.1 L 875.0 206.8 L 880.3 200.0 L 885.6 175.0 L 886.4 150.0 L 893.4 125.0 L 900.0 119.8 L 925.0 115.5 L 950.0 112.1 L 956.8 100.0 L 951.6 75.0 L 950.0 73.9 L 925.0 72.6 L 900.0 72.3 L 878.4 50.0 L 878.0 25.0 L 877.9 0.0"/><path d="M 990.7 0.0 L 994.9 25.0 L 1000.0 32.5 L 1025.0 42.6 L 1050.0 44.1 L 1074.0 50.0 L 1075.0 50.4 L 1100.0 70.2 L 1105.5 75.0 L 1110.6 100.0 L 1109.6 125.0 L 1105.0 150.0 L 1100.0 161.7 L 1082.6 175.0 L 1100.0 180.5 L 1125.0 182.5 L 1133.8 175.0 L 1141.3 150.0 L 1150.0 131.1 L 1150.9 125.0 L 1153.4 100.0 L 1155.9 75.0 L 1164.7 50.0 L 1172.5 25.0 L 1175.0 5.2 L 1175.6 0.0"/><path d="M 1575.0 17.1 L 1565.7 25.0 L 1550.0 29.5 L 1525.0 33.8 L 1500.0 34.9 L 1475.0 36.8 L 1450.0 39.6 L 1425.0 41.5 L 1400.0 43.4 L 1387.5 50.0 L 1375.0 62.0 L 1368.4 75.0 L 1365.5 100.0 L 1352.5 125.0 L 1350.0 127.0 L 1325.0 135.7 L 1300.0 138.6 L 1279.6 150.0 L 1275.0 156.6 L 1266.8 175.0 L 1267.2 200.0 L 1275.0 219.1 L 1300.0 223.9 L 1325.0 224.8 L 1325.9 225.0 L 1350.0 235.0 L 1361.1 250.0 L 1364.6 275.0 L 1360.8 300.0 L 1350.0 317.7 L 1332.1 325.0 L 1325.0 327.3 L 1300.0 328.7 L 1275.0 340.9 L 1271.7 350.0 L 1268.8 375.0 L 1258.6 400.0 L 1250.0 418.2 L 1243.6 425.0 L 1232.4 450.0 L 1225.0 457.8 L 1200.0 467.5 L 1191.1 475.0 L 1175.0 480.9 L 1150.0 488.6 L 1125.0 490.9 L 1100.0 488.4 L 1076.8 475.0 L 1075.0 469.2 L 1070.4 450.0 L 1050.0 429.3 L 1025.0 429.3 L 1012.6 450.0 L 1009.9 475.0 L 1000.0 489.7 L 975.0 498.3 L 950.0 499.8 L 947.5 500.0 L 925.0 502.5 L 900.0 520.5 L 896.6 525.0 L 893.5 550.0 L 897.8 575.0 L 900.0 581.7 L 911.4 600.0 L 925.0 617.5 L 950.0 623.6 L 952.6 625.0 L 950.0 627.4 L 925.0 636.9 L 915.9 650.0 L 900.0 659.5 L 884.8 675.0 L 875.0 690.1 L 866.1 700.0 L 860.8 725.0 L 875.0 737.4 L 882.9 750.0 L 900.0 766.9 L 909.5 775.0 L 925.0 792.6 L 950.0 798.1 L 975.0 777.5 L 976.5 775.0 L 990.1 750.0 L 995.2 725.0 L 996.6 700.0 L 1000.0 686.8 L 1009.3 675.0 L 1025.0 667.3 L 1050.0 665.9 L 1075.0 658.2 L 1080.5 650.0 L 1083.1 625.0 L 1096.2 600.0 L 1100.0 597.8 L 1125.0 592.7 L 1147.7 600.0 L 1150.0 601.4 L 1160.5 625.0 L 1158.1 650.0 L 1150.0 667.1 L 1133.1 675.0 L 1125.0 678.1 L 1100.0 687.4 L 1095.2 700.0 L 1093.9 725.0 L 1094.7 750.0 L 1096.2 775.0 L 1097.3 800.0 L 1092.9 825.0 L 1075.0 840.2 L 1053.0 850.0 L 1050.0 850.9 L 1025.0 853.1 L 1000.0 865.3 L 994.7 875.0 L 991.1 900.0"/><path d="M 1200.0 234.0 L 1186.0 250.0 L 1183.0 275.0 L 1190.4 300.0 L 1200.0 311.5 L 1225.0 319.0 L 1250.0 315.1 L 1259.7 300.0 L 1261.8 275.0 L 1261.0 250.0 L 1250.0 231.7 L 1225.0 229.1 L 1200.0 234.0"/><path d="M 0.0 285.3 L 25.0 298.3 L 26.3 300.0 L 47.2 325.0 L 50.0 331.8 L 56.5 350.0 L 57.6 375.0 L 58.5 400.0 L 59.9 425.0 L 60.6 450.0 L 72.9 475.0 L 75.0 476.5 L 100.0 481.3 L 125.0 483.7 L 150.0 488.4 L 175.0 493.0 L 200.0 492.9 L 225.0 486.0 L 250.0 475.8 L 252.7 475.0 L 275.0 461.0 L 300.0 468.7 L 303.9 475.0 L 321.3 500.0 L 325.0 512.2 L 327.6 525.0 L 328.6 550.0 L 331.5 575.0 L 350.0 598.9 L 356.4 600.0 L 375.0 603.6 L 391.9 600.0 L 400.0 599.0 L 425.0 591.8 L 450.0 585.4 L 475.0 583.3 L 500.0 579.9 L 519.4 575.0 L 525.0 573.0 L 550.0 565.3 L 575.0 564.8 L 599.1 575.0 L 600.0 575.3 L 625.0 585.8 L 650.0 592.9 L 675.0 597.2 L 678.8 600.0 L 693.1 625.0 L 699.4 650.0 L 700.0 650.7 L 725.0 670.7 L 744.6 675.0 L 750.0 676.0 L 765.8 675.0 L 775.0 674.3 L 800.0 663.1 L 808.6 650.0 L 811.2 625.0 L 807.4 600.0 L 801.1 575.0 L 800.0 569.0 L 796.4 550.0 L 791.6 525.0 L 775.0 510.5 L 750.0 504.9 L 725.0 500.9 L 722.3 500.0 L 700.0 492.3 L 675.0 481.3 L 650.0 477.8 L 625.0 477.0 L 603.6 475.0 L 600.0 473.9 L 575.0 463.0 L 550.0 461.5 L 525.0 464.0 L 500.0 465.4 L 475.0 465.9 L 450.0 451.7 L 449.0 450.0 L 435.5 425.0 L 425.0 409.7 L 420.6 400.0 L 413.9 375.0 L 411.4 350.0 L 400.0 333.9 L 375.0 325.5 L 350.4 325.0 L 350.0 325.0 L 325.0 324.1 L 300.0 323.2 L 275.0 323.0 L 250.0 324.5 L 244.4 325.0 L 225.0 327.2 L 200.0 329.1 L 175.0 326.9 L 171.9 325.0 L 150.0 308.6 L 145.0 300.0 L 139.1 275.0"/><path d="M 1389.2 400.0 L 1400.0 391.6 L 1425.0 391.8 L 1442.0 400.0 L 1450.0 403.2 L 1475.0 414.4 L 1500.0 420.6 L 1525.0 423.5 L 1528.4 425.0 L 1542.6 450.0 L 1550.0 468.8 L 1552.5 475.0 L 1575.0 497.3 L 1582.1 500.0 L 1600.0 507.2"/><path d="M 1282.0 525.0 L 1300.0 507.0 L 1325.0 503.2 L 1331.3 500.0"/><path d="M 26.3 675.0 L 50.0 671.5 L 75.0 668.9 L 100.0 668.0 L 125.0 658.0 L 130.3 650.0"/><path d="M 200.0 699.9 L 199.1 700.0 L 175.0 707.7 L 168.8 725.0 L 175.0 734.3 L 200.0 739.3 L 225.0 742.2 L 235.2 750.0 L 240.6 775.0 L 241.3 800.0 L 238.8 825.0 L 225.0 843.9 L 215.4 850.0 L 200.0 856.0 L 175.0 858.1 L 150.0 870.3 L 146.8 875.0 L 142.0 900.0"/><path d="M 525.0 690.6 L 516.4 700.0 L 511.4 725.0 L 525.0 747.8 L 527.3 750.0 L 550.0 759.4 L 575.0 760.5 L 600.0 755.2 L 607.3 750.0 L 615.7 725.0 L 611.7 700.0 L 600.0 686.7 L 575.0 677.2 L 550.0 678.1 L 525.0 690.6"/><path d="M 1274.3 700.0 L 1275.0 699.3 L 1300.0 684.2 L 1325.0 681.3 L 1350.0 681.5 L 1372.5 675.0"/><path d="M 1375.0 679.1 L 1370.9 700.0 L 1371.0 725.0 L 1372.3 750.0 L 1375.0 760.1 L 1400.0 769.3 L 1425.0 771.4 L 1430.6 775.0 L 1441.5 800.0 L 1443.0 825.0 L 1448.0 850.0 L 1450.0 857.6 L 1454.3 875.0 L 1458.0 900.0"/><path d="M 1575.0 693.9 L 1567.5 700.0 L 1561.3 725.0 L 1575.0 741.8 L 1600.0 744.4"/><path d="M 1172.0 775.0 L 1175.0 772.5 L 1200.0 760.7 L 1225.0 758.2 L 1250.0 754.6 L 1257.5 750.0"/><path d="M 1325.0 774.1 L 1314.2 775.0 L 1300.0 776.9 L 1284.7 800.0 L 1285.2 825.0 L 1300.0 849.0 L 1307.1 850.0 L 1325.0 851.8 L 1330.4 850.0 L 1350.0 840.5 L 1363.0 825.0 L 1365.9 800.0 L 1350.0 776.1 L 1341.8 775.0 L 1325.0 774.1"/><path d="M 650.0 791.0 L 643.7 800.0 L 641.6 825.0 L 632.8 850.0 L 625.0 855.6 L 600.0 862.2 L 575.0 863.5 L 550.0 863.9 L 525.0 865.3 L 500.0 867.7 L 475.0 869.7 L 450.0 874.7 L 449.5 875.0 L 436.1 900.0"/><path d="M 0.0 845.0 L 25.0 839.3 L 50.0 829.3 L 64.5 825.0"/></g><g stroke-opacity="0.13" stroke-width="0.9"><path d="M 45.0 0.0 L 50.0 17.0 L 53.3 25.0 L 75.0 39.4 L 100.0 42.3 L 125.0 43.2 L 150.0 46.1 L 166.3 50.0 L 175.0 55.0 L 200.0 50.6 L 200.3 50.0 L 223.3 25.0 L 225.0 22.7 L 244.5 0.0"/><path d="M 627.1 0.0 L 625.9 25.0 L 625.0 32.5 L 623.0 50.0 L 618.4 75.0 L 617.5 100.0 L 621.3 125.0 L 623.7 150.0 L 624.6 175.0 L 625.0 178.0 L 629.8 200.0 L 650.0 217.8 L 675.0 217.6 L 696.9 200.0 L 699.7 175.0 L 696.7 150.0 L 691.6 125.0 L 687.5 100.0 L 688.6 75.0 L 698.1 50.0 L 700.0 46.6 L 714.5 25.0 L 725.0 4.3 L 729.8 0.0"/><path d="M 794.8 0.0 L 800.0 3.6 L 822.8 25.0 L 825.0 26.3 L 850.0 32.7 L 855.1 25.0 L 860.3 0.0"/><path d="M 998.4 0.0 L 1000.0 6.8 L 1008.2 25.0 L 1025.0 34.2 L 1050.0 35.7 L 1075.0 39.2 L 1100.0 48.7 L 1103.2 50.0 L 1125.0 66.9 L 1146.7 50.0 L 1150.0 47.4 L 1158.6 25.0 L 1162.5 0.0"/><path d="M 1450.0 49.6 L 1443.5 50.0 L 1425.0 51.3 L 1400.0 53.9 L 1378.3 75.0 L 1375.0 94.1 L 1374.3 100.0 L 1366.7 125.0 L 1350.0 138.7 L 1325.0 143.7 L 1300.0 147.2 L 1295.0 150.0 L 1276.8 175.0 L 1280.6 200.0 L 1300.0 213.7 L 1325.0 216.0 L 1350.0 222.0 L 1354.7 225.0 L 1370.7 250.0 L 1372.8 275.0 L 1372.1 300.0 L 1368.4 325.0 L 1350.0 340.2 L 1325.0 342.3 L 1300.0 346.0 L 1294.6 350.0 L 1289.2 375.0 L 1277.9 400.0 L 1275.0 405.5 L 1265.8 425.0 L 1260.1 450.0 L 1257.3 475.0 L 1275.0 496.5 L 1300.0 491.5 L 1325.0 490.2 L 1348.8 475.0 L 1350.0 473.0 L 1357.9 450.0 L 1359.0 425.0 L 1363.3 400.0 L 1375.0 377.8 L 1379.8 375.0 L 1400.0 353.6 L 1425.0 359.7 L 1433.3 375.0 L 1450.0 383.7 L 1475.0 398.1 L 1480.8 400.0 L 1500.0 405.3 L 1525.0 405.0 L 1548.1 400.0 L 1550.0 398.6 L 1558.0 375.0 L 1557.4 350.0 L 1550.0 329.5 L 1548.4 325.0 L 1538.4 300.0 L 1533.3 275.0 L 1538.2 250.0 L 1550.0 236.4 L 1565.0 225.0 L 1575.0 219.9 L 1600.0 215.4"/><path d="M 200.0 145.6 L 190.1 150.0 L 175.0 165.4 L 174.2 175.0 L 175.0 177.2 L 200.0 184.1 L 209.1 175.0 L 201.6 150.0 L 200.0 145.6"/><path d="M 850.0 165.7 L 843.8 175.0 L 850.0 184.2 L 854.7 175.0 L 850.0 165.7"/><path d="M 50.0 243.7 L 35.7 250.0 L 25.0 273.2 L 23.6 275.0 L 25.0 275.6 L 43.5 300.0 L 50.0 308.3 L 59.9 325.0 L 67.0 350.0 L 68.1 375.0 L 70.1 400.0 L 72.9 425.0 L 74.6 450.0 L 75.0 450.7 L 100.0 464.0 L 125.0 467.5 L 150.0 474.2 L 153.1 475.0 L 175.0 477.8 L 200.0 477.4 L 207.9 475.0 L 225.0 463.8 L 240.1 450.0 L 245.7 425.0 L 250.0 418.8 L 275.0 405.3 L 300.0 409.5 L 315.5 425.0 L 323.3 450.0 L 325.0 454.0 L 330.3 475.0 L 335.9 500.0 L 338.0 525.0 L 339.0 550.0 L 347.4 575.0 L 350.0 578.3 L 375.0 588.4 L 400.0 585.4 L 425.0 578.9 L 441.6 575.0 L 450.0 572.5 L 475.0 569.9 L 500.0 564.8 L 525.0 555.4 L 541.1 550.0 L 544.6 525.0 L 525.0 509.6 L 507.0 500.0 L 500.0 497.7 L 475.0 493.9 L 450.0 488.5 L 432.0 475.0 L 425.0 461.4 L 419.9 450.0 L 413.1 425.0 L 405.6 400.0 L 402.1 375.0 L 400.0 354.0 L 399.1 350.0 L 375.0 338.6 L 350.0 338.8 L 325.0 339.3 L 300.0 339.9 L 275.0 340.1 L 250.0 341.5 L 225.0 343.3 L 200.0 344.6 L 175.0 343.4 L 150.0 329.7 L 146.3 325.0 L 133.5 300.0 L 130.1 275.0 L 125.6 250.0 L 125.0 249.1 L 100.0 236.4 L 75.0 237.5 L 50.0 243.7"/><path d="M 725.0 244.8 L 721.1 250.0 L 717.5 275.0 L 718.3 300.0 L 719.2 325.0 L 719.8 350.0 L 723.6 375.0 L 725.0 376.7 L 750.0 388.3 L 775.0 386.4 L 800.0 380.0 L 814.9 375.0 L 825.0 351.5 L 826.4 350.0 L 825.0 349.3 L 810.0 325.0 L 800.0 306.1 L 797.5 300.0 L 792.3 275.0 L 786.5 250.0 L 775.0 241.0 L 750.0 237.1 L 725.0 244.8"/><path d="M 1225.0 241.6 L 1201.6 250.0 L 1200.0 252.5 L 1194.9 275.0 L 1200.0 288.0 L 1214.7 300.0 L 1225.0 304.1 L 1234.5 300.0 L 1250.0 280.0 L 1251.2 275.0 L 1250.0 266.6 L 1243.7 250.0 L 1225.0 241.6"/><path d="M 1575.0 416.4 L 1568.2 425.0 L 1565.5 450.0 L 1575.0 471.4 L 1578.7 475.0 L 1600.0 484.1"/><path d="M 625.0 498.1 L 618.1 500.0 L 600.0 509.4 L 580.9 525.0 L 583.5 550.0 L 600.0 557.1 L 625.0 571.4 L 634.1 575.0 L 650.0 579.6 L 675.0 582.4 L 699.2 600.0 L 700.0 601.8 L 706.6 625.0 L 714.1 650.0 L 725.0 658.9 L 750.0 666.3 L 775.0 662.7 L 792.6 650.0 L 798.4 625.0 L 794.5 600.0 L 788.2 575.0 L 783.5 550.0 L 777.6 525.0 L 775.0 522.8 L 750.0 515.6 L 725.0 512.7 L 700.0 505.6 L 683.6 500.0 L 675.0 496.8 L 650.0 494.6 L 625.0 498.1"/><path d="M 1175.0 497.4 L 1165.2 500.0 L 1150.0 504.3 L 1125.0 506.7 L 1100.0 510.2 L 1079.0 525.0 L 1076.8 550.0 L 1100.0 574.1 L 1105.4 575.0 L 1125.0 576.6 L 1150.0 582.2 L 1166.4 600.0 L 1174.0 625.0 L 1173.1 650.0 L 1167.4 675.0 L 1150.0 698.5 L 1143.3 700.0 L 1125.0 710.2 L 1119.2 725.0 L 1120.9 750.0 L 1123.7 775.0 L 1125.0 790.3 L 1128.9 775.0 L 1150.0 757.6 L 1164.9 750.0 L 1175.0 747.3 L 1200.0 744.3 L 1225.0 743.6 L 1250.0 727.7 L 1251.4 725.0 L 1257.7 700.0 L 1275.0 684.0 L 1293.9 675.0 L 1300.0 672.8 L 1325.0 670.4 L 1350.0 662.1 L 1358.3 650.0 L 1360.7 625.0 L 1350.0 601.9 L 1348.4 600.0 L 1325.0 586.5 L 1300.0 583.0 L 1285.4 575.0 L 1275.0 563.7 L 1267.1 550.0 L 1266.2 525.0 L 1271.4 500.0 L 1250.0 482.5 L 1225.0 485.6 L 1200.0 489.5 L 1175.0 497.4"/><path d="M 925.0 513.0 L 909.6 525.0 L 905.2 550.0 L 913.8 575.0 L 925.0 589.5 L 950.0 594.9 L 975.0 594.9 L 1000.0 598.2 L 1001.2 575.0 L 1001.1 550.0 L 1000.0 542.8 L 997.6 525.0 L 975.0 512.5 L 950.0 509.7 L 925.0 513.0"/><path d="M 1025.0 594.7 L 1000.4 600.0 L 1000.9 625.0 L 1025.0 648.1 L 1050.0 641.3 L 1057.8 625.0 L 1050.9 600.0 L 1050.0 599.0 L 1025.0 594.7"/><path d="M 0.0 663.1 L 25.0 662.1 L 50.0 660.4 L 75.0 659.2 L 100.0 658.5 L 115.8 650.0"/><path d="M 925.0 663.2 L 907.7 675.0 L 900.0 681.8 L 886.6 700.0 L 882.4 725.0 L 898.1 750.0 L 900.0 751.9 L 925.0 773.1 L 937.7 775.0 L 950.0 777.5 L 952.9 775.0 L 975.0 755.9 L 978.3 750.0 L 985.2 725.0 L 984.8 700.0 L 980.3 675.0 L 975.0 667.0 L 950.0 660.1 L 925.0 663.2"/><path d="M 550.0 688.5 L 531.4 700.0 L 525.0 718.6 L 523.4 725.0 L 525.0 727.6 L 548.4 750.0 L 550.0 750.7 L 575.0 751.9 L 581.3 750.0 L 600.0 734.5 L 604.5 725.0 L 600.0 705.8 L 597.8 700.0 L 575.0 687.3 L 550.0 688.5"/><path d="M 1400.0 698.9 L 1398.3 700.0 L 1389.9 725.0 L 1400.0 743.8 L 1425.0 745.4 L 1438.8 725.0 L 1426.8 700.0 L 1425.0 699.1 L 1400.0 698.9"/><path d="M 275.0 761.6 L 260.3 775.0 L 252.5 800.0 L 250.0 820.2 L 249.6 825.0 L 235.6 850.0 L 225.0 857.6 L 200.0 865.1 L 175.0 867.6 L 162.3 875.0 L 151.5 900.0"/><path d="M 1475.0 768.2 L 1465.1 775.0 L 1457.6 800.0 L 1458.3 825.0 L 1463.9 850.0 L 1472.5 875.0 L 1475.0 887.6 L 1479.3 900.0"/><path d="M 750.0 798.1 L 731.4 800.0 L 725.0 814.0 L 722.1 825.0 L 725.0 827.0 L 750.0 834.8 L 755.6 825.0 L 753.6 800.0 L 750.0 798.1"/><path d="M 1325.0 795.5 L 1309.8 800.0 L 1316.0 825.0 L 1325.0 827.8 L 1329.7 825.0 L 1333.5 800.0 L 1325.0 795.5"/><path d="M 1125.0 804.3 L 1120.7 825.0 L 1100.0 840.0 L 1087.2 850.0 L 1075.0 855.7 L 1050.0 862.2 L 1025.0 864.6 L 1009.6 875.0 L 1000.4 900.0"/><path d="M 550.0 873.5 L 536.2 875.0 L 525.0 877.9 L 500.0 887.8 L 475.0 896.0 L 467.8 900.0"/></g><g stroke-opacity="0.18" stroke-width="1.0"><path d="M 59.0 0.0 L 72.1 25.0 L 75.0 26.9 L 100.0 31.2 L 125.0 29.3 L 144.5 25.0 L 150.0 20.8 L 168.4 0.0"/><path d="M 640.3 0.0 L 640.8 25.0 L 642.2 50.0 L 644.8 75.0 L 644.9 100.0 L 640.5 125.0 L 637.7 150.0 L 636.7 175.0 L 644.0 200.0 L 650.0 205.3 L 675.0 203.5 L 679.3 200.0 L 686.2 175.0 L 682.9 150.0 L 677.2 125.0 L 675.0 112.7 L 662.8 100.0 L 664.7 75.0 L 675.0 65.0 L 678.7 50.0 L 689.9 25.0 L 699.1 0.0"/><path d="M 1008.6 0.0 L 1023.4 25.0 L 1025.0 25.9 L 1050.0 27.4 L 1075.0 28.1 L 1100.0 29.9 L 1125.0 32.9 L 1134.9 25.0 L 1148.3 0.0"/><path d="M 1400.0 65.4 L 1390.1 75.0 L 1385.5 100.0 L 1382.7 125.0 L 1375.0 140.4 L 1352.5 150.0 L 1350.0 150.5 L 1325.0 152.8 L 1300.0 159.4 L 1287.8 175.0 L 1295.0 200.0 L 1300.0 203.6 L 1325.0 207.2 L 1350.0 209.0 L 1375.0 224.1 L 1375.5 225.0 L 1381.9 250.0 L 1382.8 275.0 L 1386.2 300.0 L 1400.0 321.5 L 1425.0 324.7 L 1426.4 325.0 L 1450.0 337.4 L 1457.7 350.0 L 1467.3 375.0 L 1475.0 379.6 L 1500.0 388.4 L 1525.0 384.6 L 1535.5 375.0 L 1538.2 350.0 L 1530.7 325.0 L 1525.0 307.7 L 1517.9 300.0 L 1505.5 275.0 L 1515.0 250.0 L 1525.0 243.3 L 1539.3 225.0 L 1550.0 217.5 L 1575.0 207.2 L 1600.0 204.4"/><path d="M 75.0 247.5 L 66.9 250.0 L 50.0 271.3 L 47.8 275.0 L 50.0 278.2 L 61.4 300.0 L 72.7 325.0 L 75.0 335.7 L 83.2 350.0 L 86.5 375.0 L 96.5 400.0 L 100.0 406.8 L 125.0 400.3 L 125.4 400.0 L 139.5 375.0 L 136.6 350.0 L 125.1 325.0 L 125.0 324.4 L 120.2 300.0 L 118.8 275.0 L 107.8 250.0 L 100.0 246.0 L 75.0 247.5"/><path d="M 750.0 252.1 L 735.9 275.0 L 735.4 300.0 L 734.6 325.0 L 734.2 350.0 L 743.2 375.0 L 750.0 378.3 L 775.0 375.9 L 778.0 375.0 L 793.4 350.0 L 785.0 325.0 L 778.2 300.0 L 775.3 275.0 L 775.0 274.1 L 750.0 252.1"/><path d="M 1225.0 262.8 L 1216.2 275.0 L 1225.0 282.5 L 1231.5 275.0 L 1225.0 262.8"/><path d="M 375.0 365.3 L 352.1 375.0 L 364.0 400.0 L 368.2 425.0 L 369.3 450.0 L 358.9 475.0 L 350.3 500.0 L 350.0 501.9 L 348.5 525.0 L 349.3 550.0 L 350.0 551.9 L 375.0 574.3 L 400.0 570.7 L 425.0 562.9 L 450.0 556.0 L 475.0 553.6 L 491.3 550.0 L 490.4 525.0 L 475.0 519.8 L 450.0 515.2 L 426.6 500.0 L 425.0 498.9 L 400.2 475.0 L 400.0 474.6 L 380.3 450.0 L 379.2 425.0 L 377.9 400.0 L 377.3 375.0 L 375.0 365.3"/><path d="M 1300.0 397.9 L 1299.1 400.0 L 1286.0 425.0 L 1279.7 450.0 L 1294.8 475.0 L 1300.0 476.9 L 1325.0 477.7 L 1329.2 475.0 L 1345.0 450.0 L 1343.2 425.0 L 1335.9 400.0 L 1325.0 384.2 L 1300.0 397.9"/><path d="M 625.0 522.0 L 620.7 525.0 L 619.1 550.0 L 625.0 553.4 L 650.0 563.3 L 675.0 565.2 L 700.0 573.4 L 702.1 575.0 L 716.8 600.0 L 719.2 625.0 L 725.0 641.2 L 731.7 650.0 L 750.0 656.6 L 775.0 651.1 L 776.6 650.0 L 785.5 625.0 L 781.6 600.0 L 775.3 575.0 L 775.0 573.2 L 763.7 550.0 L 750.0 531.1 L 730.2 525.0 L 725.0 524.6 L 700.0 520.1 L 675.0 514.2 L 650.0 513.0 L 625.0 522.0"/><path d="M 925.0 523.5 L 923.1 525.0 L 917.9 550.0 L 925.0 565.9 L 949.3 575.0 L 950.0 575.2 L 950.6 575.0 L 975.0 557.5 L 978.7 550.0 L 975.0 536.3 L 969.8 525.0 L 950.0 519.8 L 925.0 523.5"/><path d="M 1125.0 523.8 L 1121.1 525.0 L 1112.0 550.0 L 1125.0 555.5 L 1150.0 559.5 L 1169.1 575.0 L 1175.0 582.0 L 1183.2 600.0 L 1187.0 625.0 L 1187.6 650.0 L 1190.1 675.0 L 1199.0 700.0 L 1200.0 702.8 L 1225.0 720.6 L 1232.4 700.0 L 1250.0 686.6 L 1263.3 675.0 L 1275.0 668.8 L 1300.0 661.5 L 1325.0 659.5 L 1342.4 650.0 L 1350.0 626.2 L 1350.2 625.0 L 1350.0 624.6 L 1329.0 600.0 L 1325.0 597.7 L 1300.0 595.0 L 1275.0 584.4 L 1264.6 575.0 L 1253.5 550.0 L 1251.1 525.0 L 1250.0 522.0 L 1225.0 505.1 L 1200.0 508.6 L 1175.0 515.9 L 1150.0 521.8 L 1125.0 523.8"/><path d="M 0.0 645.6 L 25.0 646.4 L 50.0 647.7 L 75.0 648.5 L 100.0 646.7 L 110.2 625.0"/><path d="M 550.0 698.9 L 548.3 700.0 L 537.6 725.0 L 550.0 737.0 L 575.0 739.1 L 590.7 725.0 L 579.5 700.0 L 575.0 697.5 L 550.0 698.9"/><path d="M 925.0 680.5 L 903.5 700.0 L 900.0 713.5 L 897.6 725.0 L 900.0 728.8 L 915.4 750.0 L 925.0 758.1 L 950.0 761.5 L 962.7 750.0 L 975.0 725.6 L 975.2 725.0 L 975.0 722.7 L 972.1 700.0 L 950.0 677.5 L 925.0 680.5"/><path d="M 275.0 787.0 L 268.2 800.0 L 265.8 825.0 L 255.2 850.0 L 250.0 855.4 L 225.0 870.5 L 200.0 874.2 L 192.8 875.0 L 175.0 879.3 L 163.0 900.0"/><path d="M 1475.0 794.0 L 1471.9 800.0 L 1472.1 825.0 L 1475.0 835.5 L 1482.2 850.0 L 1500.0 874.9 L 1503.6 875.0 L 1525.0 878.5 L 1542.4 875.0 L 1533.2 850.0 L 1533.1 825.0 L 1532.0 800.0 L 1525.0 786.5 L 1500.0 777.8 L 1475.0 794.0"/><path d="M 1050.0 873.6 L 1035.7 875.0 L 1025.0 877.3 L 1013.0 900.0"/></g></svg>
+  </div>
+  <div class="hero-vertices" id="vertices"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <span class="eyebrow">EPSG:32636 · WGS 84 / UTM 36N</span>
+      <h1 class="hero-name">Mustafa Nehad<br><span class="ln2">Elghazaly</span></h1>
+      <p class="hero-title">GIS Architect <span class="sep">/</span> Spatial Data Strategist <span class="sep">/</span> Enterprise Geospatial Systems</p>
+      <p class="hero-tag">Building scalable geospatial infrastructure that national programs and enterprise clients run on — from cadastral systems to crop inventories.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#project">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          View signature project
+        </a>
+        <a class="btn btn-ghost" href="Mustafa_Nehad_Elghazaly_CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><span class="dot"></span><b>Cairo (Maadi), Egypt</b></span>
+        <span>6+ years · national-scale delivery</span>
+        <span>1 published QGIS plugin</span>
+      </div>
+    </div>
+
+    <aside class="hero-right reveal">
+      <div class="readout">
+        <div class="readout-top">
+          <span class="mono">// CANVAS_STATUS</span>
+          <span class="live"><span class="dot"></span>LIVE</span>
+        </div>
+        <div class="readout-rows">
+          <div class="rrow"><span class="k">PROJECTION</span><span class="v">UTM 36N</span></div>
+          <div class="rrow"><span class="k">LAT / LON</span><span class="v t">30.0444°N · 31.2357°E</span></div>
+          <div class="rrow"><span class="k">DOMAIN</span><span class="v">Cadastral · Agri · Telecom</span></div>
+          <div class="rrow"><span class="k">DATABASES</span><span class="v">PostGIS · ArcGIS</span></div>
+          <div class="rrow"><span class="k">TOPOLOGY QC</span><span class="v g">GAP-FREE · VALIDATED</span></div>
+        </div>
+        <div class="readout-bar"><i></i></div>
+        <div class="readout-cap">DATA INTEGRITY 96% · 0 SLIVERS DETECTED</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="scrollhint"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- ===== SIGNATURE PROJECT ===== -->
+<section class="section signature" id="project">
+  <div class="wrap">
+    <div class="sig-grid">
+      <!-- VISUAL -->
+      <div class="sig-visual reveal">
+        <div class="sig-card">
+          <div class="sig-card-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="mono">align_features_to_path · v10.2</span>
+          </div>
+          <div class="sig-stage" id="stage">
+            <!-- parcel alignment demo -->
+            <svg viewBox="0 0 500 410" id="demoSvg">
+              <defs>
+                <linearGradient id="gPath" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#9bc53d"/><stop offset="1" stop-color="#5fa12f"/>
+                </linearGradient>
+              </defs>
+              <!-- reference path -->
+              <path id="refPath" d="M250 18 C 232 90, 268 150, 250 210 C 234 268, 270 330, 252 392"
+                    fill="none" stroke="url(#gPath)" stroke-width="2.4" stroke-dasharray="6 7" stroke-linecap="round"/>
+              <g id="pathPts"></g>
+              <!-- parcels: left + right, BEFORE/AFTER point sets injected by JS -->
+              <g id="parcels"></g>
+              <g id="gaps"></g>
+            </svg>
+            <div class="stage-label" id="stageLabel"><span class="swatch" style="background:var(--red)"></span>BEFORE — slivers &amp; gaps</div>
+            <div class="toggle-row">
+              <button id="tBefore">BEFORE</button>
+              <button id="tAfter" class="on">AFTER</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="sig-info reveal">
+        <span class="eyebrow">Signature Innovation</span>
+        <h2 class="sig-name">Align Features to Path</h2>
+        <div class="sig-id">
+          <span class="mono">QGIS Plugin · ID #5437</span>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Published &amp; reviewed
+          </span>
+        </div>
+        <p class="sig-desc">An original QGIS plugin that automates one of cadastral GIS's most stubborn manual tasks: aligning parcel features to a reference path while eliminating the gaps and slivers that form along shared boundaries — productizing an internal QC workflow into a tool for the worldwide QGIS community.</p>
+
+        <ul class="sig-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg><span><b>Coherent edge tracing</b> with shared-boundary enforcement and coincident-vertex snapping for guaranteed topological integrity.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 C 8 6, 16 6, 20 18"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/><circle cx="20" cy="18" r="1.6" fill="currentColor"/></svg><span><b>Curve / arc construction</b> with Chaikin smoothing and atomic undo/redo for professional-grade interaction.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 0 1 2 2v5.5"/></svg><span><b>Four alignment methods</b> — Trace &amp; Smooth, Fit to Path, Smart Fit, and Preserve Shape.</span></li>
+        </ul>
+
+        <div class="chips">
+          <span class="chip">PyQGIS</span><span class="chip">Python</span><span class="chip">PyQt6 / Qt6</span>
+          <span class="chip">QGIS 3.28 → 4.0</span><span class="chip">GEOS topology</span><span class="chip">GPLv3</span>
+        </div>
+
+        <div class="sig-cta">
+          <a class="btn btn-primary" href="https://plugins.qgis.org/plugins/align_features_to_path/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            QGIS Plugin Repository
+          </a>
+          <a class="btn btn-amber" href="https://github.com/ghazaaly23/align-features-to-path" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.71-.23.71-.5v-1.96c-2.9.63-3.52-1.24-3.52-1.24-.47-1.2-1.16-1.52-1.16-1.52-.95-.65.07-.64.07-.64 1.05.07 1.6 1.08 1.6 1.08.94 1.6 2.45 1.14 3.05.87.1-.68.37-1.14.66-1.4-2.31-.26-4.74-1.16-4.74-5.15 0-1.14.4-2.07 1.07-2.8-.1-.26-.46-1.32.1-2.75 0 0 .88-.28 2.88 1.07a9.9 9.9 0 0 1 5.24 0c2-1.35 2.87-1.07 2.87-1.07.57 1.43.21 2.49.1 2.75.67.73 1.07 1.66 1.07 2.8 0 4-2.43 4.88-4.75 5.14.38.32.71.95.71 1.92v2.85c0 .27.19.61.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="sig-stats">
+          <div><div class="n">4</div><div class="l">Alignment<br>methods</div></div>
+          <div><div class="n">0</div><div class="l">Gaps / slivers<br>guaranteed</div></div>
+          <div><div class="n">#5437</div><div class="l">Official repo<br>plugin ID</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Career Route</span>
+      <h2 class="sec-title">Six years architecting spatial systems</h2>
+      <p class="sec-sub">From national agricultural data infrastructure to telecom rollout — a track record of turning complex, multi-source data into board-ready decisions.</p>
+    </div>
+
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-node"></div>
+        <div class="tl-meta"><span class="date">07/2025 — PRESENT</span><span>·</span><span>Cairo, Egypt</span></div>
+        <h3 class="tl-role">GIS Specialist — Geospatial Systems &amp; National Data Architecture</h3>
+        <div class="tl-org">Future of Egypt DST</div>
+        <ul class="tl-pts">
+          <li>Architected a national-scale enterprise geodatabase unifying agricultural parcels, crop typology, irrigation &amp; drainage networks, and land-tenure records into a single governed spatial system.</li>
+          <li>Engineered multi-temporal land-use change analysis (1990–present) across governorates, surfacing encroachment, abandonment, reclamation, and cultivation-expansion trends.</li>
+          <li>Built crop-classification and land-suitability layers fusing field-survey data with high-resolution satellite imagery; standardized QA/QC across ArcGIS Pro &amp; QGIS with PostgreSQL/PostGIS.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-node"></div>
+        <div class="tl-meta"><span class="date">03/2024 — 06/2025</span><span>·</span><span>Cairo, Egypt</span></div>
+        <h3 class="tl-role">GIS Specialist — Real-Estate &amp; Agricultural Asset Systems</h3>
+        <div class="tl-org">National Company for Asset Management</div>
+        <ul class="tl-pts">
+          <li>Designed an enterprise geodatabase consolidating parcel boundaries, ownership records, and land classification across a multi-governorate asset portfolio.</li>
+          <li>Built a spatial monitoring system and an encroachment-detection workflow exposing illegal occupation, boundary violations, and unauthorized construction.</li>
+          <li>Converted field-collected KML/GPS (MAPinr) into analysis-ready feature classes and delivered proximity analysis informing investment strategy and valuation.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-node"></div>
+        <div class="tl-meta"><span class="date">10/2023 — 01/2024</span><span>·</span><span>Cairo, Egypt</span></div>
+        <h3 class="tl-role">GIS Specialist — Urban Sustainability &amp; International Mapping</h3>
+        <div class="tl-org">Eco for Urban Sustainability</div>
+        <ul class="tl-pts">
+          <li>Transformed high-resolution satellite imagery into multi-layer datasets — land use, infrastructure, vegetation, topography — underpinning the mapping of Iraq's Misan Region.</li>
+          <li>Produced base maps and thematic layers that shaped infrastructure layouts, zoning proposals, and environmental assessment reports.</li>
+          <li>Partnered with urban planners and structural engineers, integrating multi-source datasets through spatial adjustment.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal dim">
+        <div class="tl-node"></div>
+        <div class="tl-meta"><span class="date">08/2019 — 09/2022</span><span>·</span><span>Egypt</span></div>
+        <h3 class="tl-role">Site Acquisition Specialist — Telecom &amp; FTTH Infrastructure</h3>
+        <div class="tl-org">Grit Tell &amp; AFRO Egypt</div>
+        <ul class="tl-pts">
+          <li>Led end-to-end site acquisition for telecom-tower and FTTH-node rollout — from field survey and SF2 reporting through feasibility, compliance, and handover.</li>
+          <li>Applied GIS to plan FTTH routes, optimize node and cabinet placement, and generate coverage-analysis layers; negotiated lease and purchase agreements for cost savings.</li>
+          <li>Engaged regulators and communities at hearings and consultations; maintained a spatial portfolio database coordinating RF, civil, and legal teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="section" id="skills" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Core Competencies</span>
+      <h2 class="sec-title">What I architect</h2>
+      <p class="sec-sub">Not just maps — governed spatial ecosystems pairing rigorous data quality with automation and AI-assisted workflows, delivered at national scale.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal"><span class="skill-num">01</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M12 3v18M4 7l8 4 8-4"/></svg></div>
+        <h3>Enterprise Geospatial Architecture</h3>
+        <p>Geodatabase design, feature datasets &amp; classes, topology and attribute rules, data governance, and QA/QC at scale.</p>
+      </div>
+      <div class="skill-card reveal"><span class="skill-num">02</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-7"/></svg></div>
+        <h3>Spatial Data Strategy &amp; Analytics</h3>
+        <p>Multi-temporal change detection, land-suitability modeling, spatial SQL, and decision dashboards &amp; reporting.</p>
+      </div>
+      <div class="skill-card reveal"><span class="skill-num">03</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg></div>
+        <h3>Automation &amp; Tooling</h3>
+        <p>Python (PyQGIS / ArcPy), QGIS plugin development, geoprocessing pipelines, and AI-assisted workflows.</p>
+      </div>
+      <div class="skill-card reveal"><span class="skill-num">04</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h3>National-Scale Program Delivery</h3>
+        <p>Agricultural inventories, cadastral systems, real-estate asset platforms, and urban planning programs.</p>
+      </div>
+      <div class="skill-card reveal"><span class="skill-num">05</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Field Data Systems</h3>
+        <p>Survey123, ArcGIS Field Maps, Collector, GPS / MAPinr, and KML / GPX integration into the corporate record.</p>
+      </div>
+      <div class="skill-card reveal"><span class="skill-num">06</span>
+        <div class="skill-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M2 9a16 16 0 0 1 20 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <h3>Infrastructure &amp; Telecom GIS</h3>
+        <p>FTTH route planning, node placement, coverage modeling, and site-acquisition databases.</p>
+      </div>
+    </div>
+
+    <div class="prof reveal">
+      <div class="prof-row"><div class="cat">GIS &amp; CARTOGRAPHY</div><div class="prof-tags"><span>ArcGIS Pro</span><span>ArcGIS Desktop</span><span>QGIS</span><span>High-accuracy digitizing</span><span>Thematic production</span></div></div>
+      <div class="prof-row"><div class="cat">DATABASES &amp; SCRIPTING</div><div class="prof-tags"><span>PostgreSQL / PostGIS</span><span>SQL</span><span>Python</span><span>ArcPy</span><span>PyQGIS</span><span>Geoprocessing automation</span></div></div>
+      <div class="prof-row"><div class="cat">GEODATABASE ENGINEERING</div><div class="prof-tags"><span>Feature datasets &amp; classes</span><span>Subtypes &amp; domains</span><span>Topology</span><span>Attribute rules</span><span>Data Reviewer</span></div></div>
+      <div class="prof-row"><div class="cat">FIELD &amp; IMAGERY</div><div class="prof-tags"><span>Field Maps</span><span>Survey123</span><span>MAPinr</span><span>Google Earth Pro</span><span>Satellite imagery</span><span>OpenStreetMap</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Foundation</span>
+      <h2 class="sec-title">Education &amp; certification</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="panel reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Academic background</h3>
+        <div class="edu-deg">Bachelor of Arts — Geography (GIS)</div>
+        <div class="edu-school">Faculty of Arts, Tanta University · Egypt</div>
+        <div class="edu-date">2018 — 2022</div>
+        <p class="edu-proj">Graduation project: spatial analysis of natural phenomena and agricultural land-use change (1990–2020), applying remote sensing and change-detection to model multi-decadal trends across the study area.</p>
+      </div>
+      <div class="panel reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M9 13.5 7 22l5-3 5 3-2-8.5"/></svg>Certifications &amp; courses</h3>
+        <ul class="cert-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>GIS Data Production with ArcGIS Pro — Level One</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>GIS Data Production with ArcGIS Pro — Level Two</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Introduction to Spatial Data</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Getting Started with the Geodatabase</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Going Places with Spatial Analysis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-inner">
+    <span class="eyebrow center reveal">Open to opportunities</span>
+    <h2 class="contact-title reveal">Let's architect something<br><span class="g">built to scale.</span></h2>
+    <p class="contact-sub reveal">Available for enterprise geospatial systems, national data programs, and QGIS / PyQGIS tooling.</p>
+    <div class="contact-cta reveal">
+      <a class="btn btn-primary" href="mailto:mostafanehad188@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Email me
+      </a>
+      <a class="btn btn-ghost" href="Mustafa_Nehad_Elghazaly_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </a>
+    </div>
+
+    <div class="contact-grid">
+      <a class="cc reveal" href="mailto:mostafanehad188@gmail.com">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+        <div class="lab">Email</div><div class="val">mostafanehad188@gmail.com</div>
+      </a>
+      <a class="cc reveal" href="tel:+201006482720">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div class="lab">Phone</div><div class="val">+20 100 648 2720</div>
+      </a>
+      <a class="cc reveal" href="https://www.linkedin.com/in/mustafa-elghaazaly-558b15220" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10.4H5.7v7.94h2.64zM7.02 9.24a1.53 1.53 0 1 0 0-3.06 1.53 1.53 0 0 0 0 3.06zm11.32 9.1v-4.36c0-2.33-1.25-3.42-2.91-3.42-1.34 0-1.94.74-2.28 1.26V10.4h-2.63v7.94h2.63v-4.43c0-.23.02-.47.09-.64.18-.47.61-.95 1.33-.95.94 0 1.32.71 1.32 1.76v4.26h2.45z"/></svg></div>
+        <div class="lab">LinkedIn</div><div class="val">Mustafa El Ghazaly</div>
+      </a>
+      <a class="cc reveal" href="https://github.com/ghazaaly23/align-features-to-path" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.71-.23.71-.5v-1.96c-2.9.63-3.52-1.24-3.52-1.24-.47-1.2-1.16-1.52-1.16-1.52-.95-.65.07-.64.07-.64 1.05.07 1.6 1.08 1.6 1.08.94 1.6 2.45 1.14 3.05.87.1-.68.37-1.14.66-1.4-2.31-.26-4.74-1.16-4.74-5.15 0-1.14.4-2.07 1.07-2.8-.1-.26-.46-1.32.1-2.75 0 0 .88-.28 2.88 1.07a9.9 9.9 0 0 1 5.24 0c2-1.35 2.87-1.07 2.87-1.07.57 1.43.21 2.49.1 2.75.67.73 1.07 1.66 1.07 2.8 0 4-2.43 4.88-4.75 5.14.38.32.71.95.71 1.92v2.85c0 .27.19.61.72.5A10.5 10.5 0 0 0 12 1.5Z"/></svg></div>
+        <div class="lab">GitHub</div><div class="val">ghazaaly23</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand">MUSTAFA NEHAD ELGHAZALY</span>
+    <span>30.0444°N · 31.2357°E — CAIRO, EG</span>
+    <span>© 2026 · BUILT GAP-FREE</span>
+  </div>
+</footer>
+
+<script>
+/* nav scroll state */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>24),{passive:true});
+
+/* mobile menu */
+const mm=document.getElementById('mmenu');
+document.getElementById('burger').onclick=()=>mm.classList.add('open');
+document.getElementById('mclose').onclick=()=>mm.classList.remove('open');
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+
+/* hero vertices (deterministic scatter) */
+(function(){
+  const host=document.getElementById('vertices');
+  const pts=[[14,26],[31,62],[48,18],[63,44],[78,72],[88,30],[22,80],[55,86],[70,14],[40,38]];
+  pts.forEach((p,i)=>{const d=document.createElement('span');d.className='vx';
+    d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.animationDelay=(i*0.4)+'s';host.appendChild(d);});
+})();
+
+/* reveal on scroll */
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== Parcel alignment demo ===== */
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const parcels=document.getElementById('parcels');
+  const gaps=document.getElementById('gaps');
+  const pathPts=document.getElementById('pathPts');
+  const label=document.getElementById('stageLabel');
+  const refPath=document.getElementById('refPath');
+
+  // sample reference path points (x along the spine for each row band)
+  const spine=[ [250,40],[244,90],[252,140],[247,190],[253,240],[246,290],[252,340],[249,388] ];
+  spine.forEach(p=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',2.6);c.setAttribute('fill','#9bc53d');pathPts.appendChild(c);});
+
+  // build left & right parcels per band. before: inset edge (gap); after: edge on spine
+  const bands=[[40,90],[90,140],[140,190],[190,240],[240,290],[290,340],[340,388]];
+  const data=[]; // {poly, before, after, gap}
+  bands.forEach((b,i)=>{
+    const [y0,y1]=b;
+    const sx0=spine[i][0], sx1=spine[i+1][0];
+    const jitterL=(i%2? -8: -5), jitterR=(i%2? 7:5);
+    // LEFT parcel
+    const Lbefore=`70,${y0} ${sx0-14+jitterL},${y0} ${sx1-14+jitterL},${y1} 70,${y1}`;
+    const Lafter =`70,${y0} ${sx0},${y0} ${sx1},${y1} 70,${y1}`;
+    const Lgap=`${sx0-14+jitterL},${y0} ${sx0},${y0} ${sx1},${y1} ${sx1-14+jitterL},${y1}`;
+    // RIGHT parcel
+    const Rbefore=`${sx0+13+jitterR},${y0} 430,${y0} 430,${y1} ${sx1+13+jitterR},${y1}`;
+    const Rafter =`${sx0},${y0} 430,${y0} 430,${y1} ${sx1},${y1}`;
+    const Rgap=`${sx0},${y0} ${sx0+13+jitterR},${y0} ${sx1+13+jitterR},${y1} ${sx1},${y1}`;
+    data.push({before:Lbefore,after:Lafter,gap:Lgap,side:'L',i});
+    data.push({before:Rbefore,after:Rafter,gap:Rgap,side:'R',i});
+  });
+
+  data.forEach(d=>{
+    const p=document.createElementNS(NS,'polygon');
+    p.setAttribute('points',d.after);
+    p.setAttribute('fill', d.side==='L'?'rgba(53,212,192,.10)':'rgba(155,197,61,.10)');
+    p.setAttribute('stroke', d.side==='L'?'rgba(53,212,192,.55)':'rgba(155,197,61,.6)');
+    p.setAttribute('stroke-width','1.3');
+    p.style.transition='all .9s cubic-bezier(.4,.1,.2,1)';
+    d.el=p; parcels.appendChild(p);
+
+    const g=document.createElementNS(NS,'polygon');
+    g.setAttribute('points',d.gap);
+    g.setAttribute('fill','rgba(226,96,74,.22)');
+    g.setAttribute('stroke','rgba(226,96,74,.7)');
+    g.setAttribute('stroke-width','1');
+    g.setAttribute('opacity','0');
+    g.style.transition='opacity .6s';
+    d.gapEl=g; gaps.appendChild(g);
+  });
+
+  let state='after';
+  function render(s){
+    state=s;
+    data.forEach(d=>{
+      d.el.setAttribute('points', s==='before'? d.before : d.after);
+      d.gapEl.setAttribute('opacity', s==='before'? '1':'0');
+    });
+    if(s==='before'){
+      label.innerHTML='<span class="swatch" style="background:var(--red)"></span>BEFORE — slivers &amp; gaps';
+      label.style.borderColor='rgba(226,96,74,.4)'; label.style.color='#e2604a';
+      refPath.setAttribute('stroke-dasharray','6 7');
+    }else{
+      label.innerHTML='<span class="swatch" style="background:var(--green)"></span>AFTER — gap-free shared boundary';
+      label.style.borderColor='rgba(155,197,61,.4)'; label.style.color='#9bc53d';
+      refPath.setAttribute('stroke-dasharray','0');
+    }
+    document.getElementById('tBefore').classList.toggle('on',s==='before');
+    document.getElementById('tAfter').classList.toggle('on',s==='after');
+  }
+  document.getElementById('tBefore').onclick=()=>{render('before');auto=false;};
+  document.getElementById('tAfter').onclick=()=>{render('after');auto=false;};
+
+  // auto-loop until user interacts; respect reduced motion
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let auto=!reduce;
+  render('after');
+  if(!reduce){
+    render('before');
+    let on=true;
+    setInterval(()=>{ if(!auto)return; on=!on; render(on?'before':'after'); },2600);
+  }
+})();
+</script>
+
+</body>
+</html>
