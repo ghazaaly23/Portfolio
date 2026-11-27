@@ -184,6 +184,10 @@ h1 .thin{font-weight:400;font-style:italic;color:var(--green)}
 /* ---------- education ---------- */
 #education{background:var(--paper-2)}
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:52px}
+.bench-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.bench-head{margin-top:56px;display:flex;align-items:center;gap:14px}
+.bench-head .kicker{margin:0}
+.bench-grid .edu-card{margin:0}
 .edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
 .edu-card h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:14px 0 4px}
 .edu-card .where{color:var(--muted);font-size:14px}
@@ -217,7 +221,7 @@ footer{padding:36px 0;border-top:1px solid var(--line)}
 
 /* ---------- responsive ---------- */
 @media(max-width:980px){
-  .hero-grid,.project-grid,.edu-grid{grid-template-columns:1fr;gap:40px}
+  .hero-grid,.project-grid,.edu-grid,.bench-grid{grid-template-columns:1fr;gap:40px}
   .cap-grid{grid-template-columns:repeat(2,1fr)}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   .stat{border-left:none;border-top:1px solid rgba(255,255,255,.12)}
@@ -303,7 +307,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       <ul class="hero-facts">
         <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 12.5S2 8.6 2 5.5A3.5 3.5 0 017 3a3.5 3.5 0 015 2.5c0 3.1-5 7-5 7z" stroke="#8FAFE0" stroke-width="1.3" stroke-linejoin="round"/><circle cx="7" cy="5.5" r="1.3" fill="#8FAFE0"/></svg><span><b>Cairo (Maadi), Egypt</b></span></li>
         <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#8FAFE0" stroke-width="1.3"/><path d="M7 4v3l2 1.5" stroke="#8FAFE0" stroke-width="1.3" stroke-linecap="round"/></svg><span><b>6+ years</b> · national-scale delivery</span></li>
-        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.7 3.4 3.8.6-2.7 2.7.6 3.8L7 10.3 3.6 12l.6-3.8L1.5 5.5l3.8-.6L7 1.5z" stroke="#8FAFE0" stroke-width="1.2" stroke-linejoin="round"/></svg><span><b>1 published QGIS plugin</b></span></li>
+        <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.7 3.4 3.8.6-2.7 2.7.6 3.8L7 10.3 3.6 12l.6-3.8L1.5 5.5l3.8-.6L7 1.5z" stroke="#8FAFE0" stroke-width="1.2" stroke-linejoin="round"/></svg><span><b>3 published QGIS plugins</b></span></li>
         <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#8FAFE0" stroke-width="1.3"/><path d="M1.5 7h11M7 1.5c-3.6 3.4-3.6 7.6 0 11 3.6-3.4 3.6-7.6 0-11z" stroke="#8FAFE0" stroke-width="1.1"/></svg><span>Arabic — native · <b>English — B2</b></span></li>
         <li style="grid-column:1/-1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12l4-4m0 0L9 4.5M6 8l2.5 2.5M9 4.5L12 2M9 4.5L6.5 2" stroke="#D9A94E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Open to relocation:</b> Saudi Arabia · UAE · Europe</span></li>
       </ul>
@@ -329,7 +333,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
   <div class="wrap">
     <div class="stat"><b>6+</b><span>Years in professional GIS</span></div>
     <div class="stat"><b>National</b><span>Scale of delivery — agri, cadastral, telecom</span></div>
-    <div class="stat"><b>#5437</b><span>Published plugin on the official QGIS repo</span></div>
+    <div class="stat"><b>3</b><span>Published plugins on the official QGIS repo</span></div>
     <div class="stat"><b>B2</b><span>English · Arabic native · open to relocation</span></div>
   </div>
 </div>
@@ -430,7 +434,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       </div>
 
       <div class="panel">
-        <h4>align_features_to_path · v10.2 — live demo</h4>
+        <h4>align_features_to_path · v14.7.7 — live demo</h4>
         <div class="demo-stage"><canvas id="demo3d" aria-label="Animated demo: a path is drawn and parcels snap into alignment with it"></canvas><div class="demo-caption" id="demoPhase"></div><div class="ba" id="demoFallback">
           <figure>
             <svg viewBox="0 0 200 130" aria-label="Before: parcels with gaps and slivers">
@@ -469,6 +473,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
           <div class="mini-stat"><b>0</b><span>Gaps / slivers guaranteed</span></div>
           <div class="mini-stat"><b>#5437</b><span>Official repo plugin ID</span></div>
         </div>
+      </div>
+    </div>
+
+    <div class="bench-head"><span class="kicker">More from the plugin bench</span></div>
+    <div class="bench-grid">
+      <div class="edu-card">
+        <span class="tag mono">QGIS Plugin · ID #5624 · v1.5.0</span>
+        <h3 style="margin-top:12px">Cutbacks Detector</h3>
+        <p class="proj">Geometry QC for line and polygon layers: flags oversized segments (gaps) beyond a set length threshold, and sharp-angle vertices (kinks) that a distance check cannot catch — every polygon ring, outer and inner, closing corner included. CRS-aware measurements, results delivered as a styled severity-coloured point layer plus optional CSV / GeoJSON reports, on a cancellable background task.</p>
+        <div class="tags" style="margin:14px 0 18px"><span class="tag">Geometry QC</span><span class="tag">CRS-aware</span><span class="tag">CSV / GeoJSON reports</span><span class="tag">Background task</span></div>
+        <a class="btn" href="https://plugins.qgis.org/plugins/cutbacks_detector/" target="_blank" rel="noopener">QGIS Plugin Repository</a>
+      </div>
+      <div class="edu-card">
+        <span class="tag mono">QGIS Plugin · ID #5696 · v1.1.1</span>
+        <h3 style="margin-top:12px">Spatial Attribute Appender</h3>
+        <p class="proj">Transfers attributes between vector layers by spatial relationship — intersect/touch or nearest feature with an optional search radius. Matching fields copy automatically and missing ones are created with type, length and precision preserved; an optional field-mapping table gives manual control. Geometries are never modified, differing CRSs are reprojected on the fly, and the whole transfer is a single undo command.</p>
+        <div class="tags" style="margin:14px 0 18px"><span class="tag">Intersect / nearest match</span><span class="tag">Auto field creation</span><span class="tag">Manual field mapping</span><span class="tag">Single-undo edits</span></div>
+        <a class="btn" href="https://plugins.qgis.org/plugins/spatial_attribute_transfer/" target="_blank" rel="noopener">QGIS Plugin Repository</a>
+        <a class="btn ghost" href="https://github.com/ghazaaly23/Spatial_Transfer_Attribute" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
   </div>
