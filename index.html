@@ -265,6 +265,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.cert-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:block;text-decoration:none;color:inherit;transition:transform .2s}
+.cert-card:hover{transform:translateY(-3px)}
+.cert-card img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.cert-card b{display:block;margin-top:12px;font-size:14.5px}
+.cert-card span{color:var(--muted);font-size:13px}
+@media(max-width:860px){.cert-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,6 +292,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
       <a href="#experience">Experience</a>
       <a href="#skills">Capabilities</a>
       <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
@@ -639,6 +647,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offs
           <div><b>Going Places with Spatial Analysis</b><span>Esri</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap">
+    <div class="kicker">Credentials</div>
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+      <a class="cert-card" href="cert-arcgis-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="cert-arcgis-1.jpg" alt="GIS Data Production by ArcGIS Pro, Level One certificate"><b>ArcGIS Pro, Level One</b><span>GIS Data Production · GIS Academy Egypt</span></a>
+      <a class="cert-card" href="cert-arcgis-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="cert-arcgis-2.jpg" alt="GIS Data Production by ArcGIS Pro, Level Two certificate"><b>ArcGIS Pro, Level Two</b><span>GIS Data Production · GIS Academy Egypt</span></a>
+      <a class="cert-card" href="cert-gridplan-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="cert-gridplan-1.jpg" alt="Grid Plan experience certificate"><b>Experience Certificate</b><span>Grid Plan · GIS and urban planning</span></a>
+      <div class="cert-card"><b>Getting Started with the Geodatabase</b><span>Esri course</span></div>
+      <div class="cert-card"><b>Going Places with Spatial Analysis</b><span>Esri course</span></div>
+      <div class="cert-card"><b>Introduction to Spatial Data</b><span>GIS Academy Egypt</span></div>
     </div>
   </div>
 </section>
