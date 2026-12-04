@@ -8,14 +8,19 @@
   function ui(){b.textContent=(a.paused||muted)?"🔇":"🔊"}
   function start(){
     if(started||muted)return;
-    a.play().then(function(){started=true;rm();ui()}).catch(function(){});
+    a.play().then(function(){started=true;rm();ui();hideHint()}).catch(function(){});
   }
   var ev=["pointerdown","click","touchend","keydown","wheel","scroll","touchmove"];
   function rm(){ev.forEach(function(e){window.removeEventListener(e,start,true)})}
   ev.forEach(function(e){window.addEventListener(e,start,{capture:true,passive:true})});
   b.style.display="block";
+  var hint=document.createElement("div");
+  hint.textContent=(window.matchMedia&&matchMedia("(hover:none)").matches)?"Tap for sound":"Click anywhere for sound";
+  hint.style.cssText="position:fixed;right:64px;bottom:calc(95px + env(safe-area-inset-bottom));z-index:60;padding:6px 12px;border-radius:999px;border:1px solid rgba(91,156,255,.35);background:rgba(10,18,36,.82);color:#9CC4FF;font:500 12px/1 system-ui,sans-serif;backdrop-filter:blur(8px);pointer-events:none;opacity:0;transition:opacity .4s";
+  if(!muted){document.body.appendChild(hint);setTimeout(function(){hint.style.opacity="1"},400);}
+  function hideHint(){if(!hint.parentNode)return;hint.style.opacity="0";setTimeout(function(){if(hint.parentNode)hint.parentNode.removeChild(hint)},450);}
   b.addEventListener("click",function(e){
-    e.stopPropagation();
+    e.stopPropagation();hideHint();
     if(a.paused||muted){muted=false;a.play().then(function(){started=true;rm();ui()});}
     else{muted=true;a.pause();}
     try{localStorage.setItem("quranMuted",muted?"1":"0")}catch(_){}
@@ -23,5 +28,6 @@
   });
   document.addEventListener("visibilitychange",function(){if(document.hidden)a.pause();else if(started&&!muted)a.play().catch(function(){})});
   ui();
+  start();
 })();
 
