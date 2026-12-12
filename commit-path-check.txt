@@ -1,0 +1,1 @@
+Temporary commit-path diagnostic. Remove after test.
